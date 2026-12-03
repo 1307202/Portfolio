@@ -122,7 +122,7 @@ export async function processPhoto(dataURL, { mode = 'studio', bg, onProgress = 
   let src = dataURL, used = mode, warning = '';
   if (mode === 'ghost') {
     try { src = await ghostMannequin(dataURL, onProgress); }
-    catch (e) { used = 'studio'; warning = `Manequim invisível indisponível (${e.message}). Usei a foto de estúdio.`; }
+    catch (e) { used = 'studio'; warning = `Manequim invisível falhou: ${e.message} Usei só a remoção de fundo.`; }
   }
   onProgress('Removendo fundo…');
   const cutout = await removeBackground(src, onProgress);

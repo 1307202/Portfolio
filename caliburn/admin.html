@@ -284,9 +284,10 @@
         <div class="editor">
           <div class="panel">
             <div class="seg" role="radiogroup" aria-label="Tratamento da foto">
-              <label><input type="radio" name="aimode" value="ghost" ${aiMode() === 'ghost' ? 'checked' : ''}>👻 Manequim invisível</label>
-              <label><input type="radio" name="aimode" value="studio" ${aiMode() === 'studio' ? 'checked' : ''}>🖼️ Só tirar o fundo</label>
+              <label ${REMOTE ? '' : 'title="Disponível com o Supabase configurado" style="opacity:.45;cursor:not-allowed"'}><input type="radio" name="aimode" value="ghost" ${REMOTE ? '' : 'disabled'} ${REMOTE && aiMode() === 'ghost' ? 'checked' : ''}>👻 Manequim invisível</label>
+              <label><input type="radio" name="aimode" value="studio" ${!REMOTE || aiMode() === 'studio' ? 'checked' : ''}>🖼️ Só tirar o fundo</label>
             </div>
+            ${REMOTE ? '' : '<p class="hint" style="margin:-4px 0 12px">Manequim invisível fica disponível quando o Supabase estiver configurado.</p>'}
             <label class="shoot"><span class="ico">📷</span>${p ? 'Adicionar foto' : 'Tirar foto da peça'}<small>A IA trata a foto automaticamente</small><input type="file" accept="image/*" capture="environment" hidden id="camIn"></label>
             <div class="alt-row"><label>ou escolher da galeria<input type="file" accept="image/*" multiple hidden id="galIn"></label></div>
             <div class="photos" id="photos"></div>
