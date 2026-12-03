@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caliburn Jeans GO — Moda masculina de fabricação própria</title>
+  <meta name="description" content="Polos, camisas, calças, jeans e bermudas de fabricação própria. Lojas no Shopping Mega Moda e Shopping 18, Goiânia." />
+  <meta name="theme-color" content="#1d3557" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    header.top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .logo { font-family: var(--display); font-size: 24px; letter-spacing: .12em; color: var(--navy); text-decoration: none; font-weight: 600; }
+    .logo small { font-family: var(--font); font-size: 11px; letter-spacing: .2em; color: var(--muted); margin-left: 6px; font-weight: 600; }
+    nav.main { display: flex; gap: 24px; font-size: 14px; font-weight: 500; }
+    nav.main a { text-decoration: none; color: var(--muted); }
+    nav.main a:hover { color: var(--ink); }
+    @media (max-width: 760px) { nav.main { display: none; } }
+
+    .hero { background: var(--navy); color: #fff; overflow: hidden; position: relative; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+    .hero h1 { font-family: var(--display); font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: .01em; text-transform: uppercase; }
+    .hero p { margin-top: 18px; font-size: 18px; color: rgba(255,255,255,.78); max-width: 46ch; }
+    .hero .cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.3); }
+    .hero .btn-ghost:hover { background: rgba(255,255,255,.08); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hero-stats div { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 20px; }
+    .hero-stats b { display: block; font-family: var(--display); font-size: 28px; }
+    .hero-stats span { font-size: 13px; color: rgba(255,255,255,.7); }
+    @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; } }
+    @media (max-width: 560px) { .hero-stats { gap: 8px; } .hero-stats div { padding: 14px 12px; } .hero-stats b { font-size: 18px; } .hero-stats span { font-size: 12px; } }
+
+    section { padding: 64px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .sec-head h2 { font-family: var(--display); font-size: 32px; text-transform: uppercase; letter-spacing: .02em; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .search { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; min-width: 220px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+    .card { cursor: pointer; text-align: left; background: none; border: 0; padding: 0; }
+    .card .ph { position: relative; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: var(--sand); }
+    .card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .card:hover .ph img { transform: scale(1.04); }
+    .card .badge { position: absolute; top: 10px; left: 10px; }
+    .card h3 { font-size: 15px; font-weight: 600; margin-top: 12px; }
+    .card .cat { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .price { margin-top: 4px; font-weight: 700; }
+    .price s { color: var(--muted); font-weight: 400; margin-right: 6px; font-size: 14px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr 1fr; gap: 14px; } .card h3 { font-size: 14px; } }
+    .empty { text-align: center; color: var(--muted); padding: 48px 0; }
+
+    .strip { background: var(--sand); }
+    .strip .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .strip h3 { font-size: 16px; margin-bottom: 6px; }
+    .strip p { color: var(--muted); font-size: 14px; }
+    @media (max-width: 760px) { .strip .wrap { grid-template-columns: 1fr; } }
+
+    .stores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .store { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .store h3 { font-size: 18px; }
+    .store p { color: var(--muted); margin: 6px 0 16px; }
+    @media (max-width: 760px) { .stores { grid-template-columns: 1fr; } }
+
+    .franq { background: var(--navy-deep); color: #fff; border-radius: 20px; padding: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .franq h2 { font-family: var(--display); font-size: 30px; text-transform: uppercase; }
+    .franq p { color: rgba(255,255,255,.75); max-width: 52ch; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .pd { display: grid; grid-template-columns: 1fr 1fr; }
+    .pd .gallery { background: var(--sand); }
+    .pd .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .pd .thumbs { display: flex; gap: 6px; padding: 8px; }
+    .pd .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+    .pd .thumbs img[aria-current="true"] { border-color: var(--navy); }
+    .pd .info { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .pd h2 { font-size: 24px; }
+    .pd .price { font-size: 24px; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sizes button { min-width: 46px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 600; }
+    .sizes button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; cursor: pointer; font-size: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 2; }
+    @media (max-width: 700px) { .pd { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#">CALIBURN<small>JEANS · GO</small></a>
+      <nav class="main">
+        <a href="#produtos">Produtos</a>
+        <a href="#lojas">Lojas</a>
+        <a href="#franquia">Seja um franqueado</a>
+      </nav>
+      <a class="btn btn-wa btn-sm" id="waHeader" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Moda masculina de fabricação própria</h1>
+        <p>Polos, camisas, calças e bermudas feitas por nós. Do corte ao acabamento, sem intermediário — por isso o preço é justo.</p>
+        <div class="cta">
+          <a class="btn btn-primary" style="background:#fff;color:var(--navy)" href="#produtos">Ver coleção</a>
+          <a class="btn btn-ghost" href="#lojas">Como chegar</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>GO·MT·MG</b><span>Presença em 3 estados</span></div>
+        <div><b>2</b><span>Lojas em Goiânia</span></div>
+        <div><b>8h–18h</b><span>Segunda a sábado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="produtos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Coleção</h2>
+        <input class="search" id="q" type="search" placeholder="Buscar produto…" aria-label="Buscar produto">
+      </div>
+      <div class="filters" id="filters" role="toolbar" aria-label="Categorias"></div>
+      <div class="grid" id="grid" style="margin-top:20px"></div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <div><h3>✂️ Fabricação própria</h3><p>Controle de qualidade em cada peça, do tecido à costura.</p></div>
+      <div><h3>📍 Atendimento no atacado e varejo</h3><p>Shopping Mega Moda e Shopping 18, região da 44.</p></div>
+      <div><h3>💬 Pedido pelo WhatsApp</h3><p>Escolha o tamanho, mande a mensagem e a gente separa pra você.</p></div>
+    </div>
+  </section>
+
+  <section id="lojas">
+    <div class="wrap">
+      <div class="sec-head"><h2>Nossas lojas</h2></div>
+      <div class="stores">
+        <div class="store">
+          <h3>Shopping Mega Moda</h3>
+          <p>Via Tulipa, piso 01 — Goiânia, GO<br>Segunda a sábado, 8h às 18h</p>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shopping+Mega+Moda+Goi%C3%A2nia">Abrir no mapa</a>
+        </div>
+        <div class="store">
+          <h3>Shopping 18</h3>
+          <p>Entrada 4 — Goiânia, GO<br>Segunda a sábado, 8h às 18h</p>
+          <a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shopping+18+Goi%C3%A2nia">Abrir no mapa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="franquia" style="padding-top:0">
+    <div class="wrap">
+      <div class="franq">
+        <div>
+          <h2>Seja um franqueado</h2>
+          <p>Leve a marca para sua cidade com produto de fabricação própria e suporte da rede.</p>
+        </div>
+        <a class="btn btn-wa" id="waFranq" href="#" target="_blank" rel="noopener">Quero saber mais</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr"></span> Caliburn Jeans GO</span>
+      <a href="admin.html">Área do administrador</a>
+    </div>
+  </footer>
+
+  <dialog id="pdDialog" aria-labelledby="pdName">
+    <button class="close" id="pdClose" aria-label="Fechar">×</button>
+    <div class="pd">
+      <div class="gallery"><img id="pdImg" alt=""><div class="thumbs" id="pdThumbs"></div></div>
+      <div class="info">
+        <span class="cat" id="pdCat"></span>
+        <h2 id="pdName"></h2>
+        <div class="price" id="pdPrice"></div>
+        <p id="pdDesc" style="color:var(--muted)"></p>
+        <div><div class="hint" style="margin-bottom:8px">Tamanho</div><div class="sizes" id="pdSizes"></div></div>
+        <div class="hint" id="pdColors"></div>
+        <a class="btn btn-wa" id="pdBuy" target="_blank" rel="noopener" href="#">Pedir pelo WhatsApp</a>
+        <span class="hint" id="pdStock"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { listProducts, getSettings, seedIfEmpty, CATEGORIES, brl } from './js/store.js';
+
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    $('#yr').textContent = new Date().getFullYear();
+
+    await seedIfEmpty();
+    const settings = await getSettings();
+    let products = (await listProducts()).filter((p) => p.active);
+    let cat = 'Todos', q = '';
+
+    const wa = (text) => settings.whatsapp
+      ? `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`
+      : null;
+    function bindWa(el, text) {
+      const url = wa(text);
+      if (url) el.href = url;
+      else el.addEventListener('click', (e) => { e.preventDefault(); toast('WhatsApp ainda não configurado no painel.'); });
+    }
+    bindWa($('#waHeader'), 'Olá! Vim pelo site e gostaria de atendimento.');
+    bindWa($('#waFranq'), 'Olá! Tenho interesse em ser franqueado Caliburn.');
+
+    function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+
+    const priceHTML = (p) => p.promoPrice && p.promoPrice < p.price
+      ? `<s>${brl(p.price)}</s>${brl(p.promoPrice)}` : brl(p.price);
+
+    function renderFilters() {
+      const used = new Set(products.map((p) => p.category));
+      const cats = ['Todos', ...CATEGORIES.filter((c) => used.has(c))];
+      $('#filters').innerHTML = cats.map((c) => `<button class="chip" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    }
+    $('#filters').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      cat = b.dataset.c; renderFilters(); renderGrid();
+    });
+    $('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); renderGrid(); });
+
+    function renderGrid() {
+      const list = products.filter((p) => (cat === 'Todos' || p.category === cat) && (!q || p.name.toLowerCase().includes(q)));
+      $('#grid').innerHTML = list.length ? list.map((p) => `
+        <button class="card" data-id="${p.id}">
+          <div class="ph">${p.promoPrice && p.promoPrice < p.price ? '<span class="badge">Oferta</span>' : ''}<img loading="lazy" src="${p.images[0] || ''}" alt="${esc(p.name)}"></div>
+          <div class="cat">${esc(p.category)}</div>
+          <h3>${esc(p.name)}${p.colors?.length ? ' — ' + esc(p.colors[0]) : ''}</h3>
+          <div class="price">${priceHTML(p)}</div>
+        </button>`).join('') : '<p class="empty" style="grid-column:1/-1">Nenhum produto encontrado.</p>';
+    }
+    $('#grid').addEventListener('click', (e) => { const c = e.target.closest('[data-id]'); if (c) openProduct(c.dataset.id); });
+
+    let size = null;
+    function openProduct(id) {
+      const p = products.find((x) => x.id === id); if (!p) return;
+      size = null;
+      $('#pdCat').textContent = p.category;
+      $('#pdName').textContent = p.name;
+      $('#pdPrice').innerHTML = priceHTML(p);
+      $('#pdDesc').textContent = p.description || '';
+      $('#pdColors').textContent = p.colors?.length ? 'Cor: ' + p.colors.join(', ') : '';
+      $('#pdStock').textContent = p.stock > 0 ? (p.stock <= 3 ? `Últimas ${p.stock} unidades` : 'Em estoque') : 'Sob encomenda';
+      const setImg = (i) => { $('#pdImg').src = p.images[i]; $('#pdImg').alt = p.name; [...$('#pdThumbs').children].forEach((t, j) => t.setAttribute('aria-current', i === j)); };
+      $('#pdThumbs').innerHTML = p.images.length > 1 ? p.images.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}" data-i="${i}">`).join('') : '';
+      $('#pdThumbs').onclick = (e) => { const t = e.target.closest('[data-i]'); if (t) setImg(+t.dataset.i); };
+      setImg(0);
+      $('#pdSizes').innerHTML = (p.sizes || []).map((s) => `<button aria-pressed="false" data-s="${esc(s)}">${esc(s)}</button>`).join('') || '<span class="hint">Tamanho único</span>';
+      $('#pdSizes').onclick = (e) => {
+        const b = e.target.closest('[data-s]'); if (!b) return;
+        size = b.dataset.s; [...$('#pdSizes').children].forEach((x) => x.setAttribute('aria-pressed', x === b));
+      };
+      $('#pdBuy').onclick = (e) => {
+        if (p.sizes?.length && !size) { e.preventDefault(); toast('Escolha um tamanho.'); return; }
+        const url = wa(`Olá! Quero o produto: ${p.name}${p.colors?.[0] ? ' (' + p.colors[0] + ')' : ''}${size ? ', tamanho ' + size : ''} — ${brl(p.promoPrice || p.price)}.`);
+        if (!url) { e.preventDefault(); toast('WhatsApp ainda não configurado no painel.'); return; }
+        $('#pdBuy').href = url;
+      };
+      $('#pdDialog').showModal();
+    }
+    $('#pdClose').onclick = () => $('#pdDialog').close();
+    $('#pdDialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+    renderFilters(); renderGrid();
+  </script>
+</body>
+</html>
