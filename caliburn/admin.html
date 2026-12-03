@@ -10,22 +10,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
+  <script src="vendor/supabase.js"></script>
   <style>
     body { background: #f6f5f2; }
     .login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
-    .login form { background: #fff; padding: 32px; border-radius: 18px; width: min(360px, 100%); display: grid; gap: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.06); }
+    .login form { background: #fff; padding: 32px; border-radius: 18px; width: min(380px, 100%); display: grid; gap: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.06); }
     .login h1 { font-family: var(--display); letter-spacing: .1em; color: var(--navy); }
 
     .app { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
     aside { background: var(--navy-deep); color: #fff; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; }
     aside .logo { font-family: var(--display); letter-spacing: .12em; font-size: 20px; padding: 0 10px 18px; }
     aside .logo small { display: block; font-family: var(--font); font-size: 11px; letter-spacing: .18em; opacity: .6; }
-    aside button { text-align: left; background: none; border: 0; color: rgba(255,255,255,.72); padding: 11px 12px; border-radius: 10px; cursor: pointer; font-weight: 500; display: flex; gap: 10px; }
+    aside button { text-align: left; background: none; border: 0; color: rgba(255,255,255,.72); padding: 11px 12px; border-radius: 10px; cursor: pointer; font-weight: 500; }
     aside button:hover { background: rgba(255,255,255,.06); color: #fff; }
     aside button[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; }
+    aside button.cta { background: #fff; color: var(--navy-deep); font-weight: 700; margin: 6px 0; }
     aside .spacer { flex: 1; }
     aside a { color: rgba(255,255,255,.6); font-size: 13px; padding: 8px 12px; text-decoration: none; }
-    main { padding: 28px clamp(16px, 3vw, 40px); max-width: 1200px; width: 100%; }
+    main { padding: 28px clamp(16px, 3vw, 40px); max-width: 1200px; width: 100%; min-width: 0; }
+    .demo-banner { background: #fff4e5; border: 1px solid #f3d6a8; color: #7a4b0c; border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-bottom: 18px; }
     .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
     .page-head h1 { font-size: 24px; }
     .panel { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); padding: 22px; }
@@ -37,12 +40,13 @@
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--line); }
     td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    td img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; background: var(--sand); }
+    td img { width: 48px; min-width: 48px; height: 48px; object-fit: cover; border-radius: 8px; background: var(--sand); }
     .pill { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #eef6f1; color: var(--ok); font-weight: 600; }
     .pill.off { background: #f3f3f3; color: var(--muted); }
     .pill.warn { background: #fdf1e6; color: #b5651d; }
     .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
 
+    /* Fotografar peça */
     .editor { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-grid .full { grid-column: 1 / -1; }
@@ -50,101 +54,101 @@
     .chips .chip { padding: 6px 12px; font-size: 13px; }
     .switch { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
     .switch input { width: 18px; height: 18px; accent-color: var(--navy); }
-
-    .capture { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .capture label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 22px 12px; border: 2px dashed var(--line); border-radius: var(--radius); cursor: pointer; font-weight: 600; font-size: 14px; text-align: center; }
-    .capture label:hover { border-color: var(--navy); background: #fafaf8; }
-    .capture label .ico { font-size: 28px; }
-    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 14px; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--sand); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 12px; }
+    .seg label { text-align: center; padding: 9px 6px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .seg input { display: none; }
+    .seg label:has(input:checked) { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .shoot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 34px 16px; border-radius: var(--radius); background: var(--navy); color: #fff; cursor: pointer; font-weight: 700; font-size: 17px; text-align: center; }
+    .shoot .ico { font-size: 38px; }
+    .shoot small { font-weight: 500; opacity: .75; font-size: 13px; }
+    .alt-row { display: flex; justify-content: center; margin-top: 8px; }
+    .alt-row label { font-size: 13px; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 6px; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
     .photo { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--sand); }
+    .photo .img { position: relative; cursor: pointer; }
     .photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
     .photo .tag { position: absolute; top: 6px; left: 6px; }
-    .photo .acts { display: flex; gap: 4px; padding: 6px; background: #fff; flex-wrap: wrap; }
+    .photo .state { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 8px; background: rgba(255,255,255,.82); font-size: 12px; font-weight: 600; text-align: center; padding: 10px; color: var(--navy); }
+    .photo .state.err { color: var(--danger); }
+    .photo .ok { position: absolute; bottom: 6px; right: 6px; font-size: 11px; font-weight: 700; background: rgba(18,35,59,.85); color: #fff; padding: 3px 7px; border-radius: 6px; }
+    .photo .acts { display: flex; gap: 4px; padding: 6px; background: #fff; }
     .photo .acts button { flex: 1; font-size: 12px; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
-    .photo .acts button.ai { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .spinner { width: 22px; height: 22px; border: 2px solid var(--line); border-top-color: var(--navy); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .err { color: var(--danger); font-size: 14px; }
+    .publish-bar { position: sticky; bottom: 0; margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; gap: 10px; align-items: center; justify-content: space-between; box-shadow: 0 -6px 20px rgba(0,0,0,.05); }
+    .publish-bar .status { font-size: 13px; color: var(--muted); }
+    .tips { background: #fbf8f2; border: 1px solid #efe6d4; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #5c5240; margin-top: 14px; }
+    .tips ul { margin: 6px 0 0 18px; }
+    .done { text-align: center; padding: 40px 20px; display: grid; gap: 14px; justify-items: center; }
+    .done img { width: 220px; border-radius: 14px; border: 1px solid var(--line); }
+    .done h2 { font-size: 24px; }
 
-    /* Estúdio IA */
-    .studio { padding: 22px; display: grid; gap: 16px; }
-    .studio h2 { font-size: 20px; }
-    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .mode { border: 2px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; display: grid; gap: 4px; }
-    .mode input { display: none; }
-    .mode:has(input:checked) { border-color: var(--navy); background: #f4f6fa; }
-    .mode b { font-size: 15px; }
-    .mode span { font-size: 13px; color: var(--muted); }
-    .compare { position: relative; aspect-ratio: 1; max-height: 56vh; margin: 0 auto; width: 100%; max-width: 56vh; border-radius: 12px; overflow: hidden; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/20px 20px; user-select: none; }
+    /* Comparar antes/depois */
+    .cmp-wrap { padding: 20px; display: grid; gap: 14px; }
+    .compare { position: relative; aspect-ratio: 1; width: 100%; max-width: 60vh; margin: 0 auto; border-radius: 12px; overflow: hidden; background: var(--sand); user-select: none; }
     .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .compare .after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+    .compare .after { clip-path: inset(0 0 0 var(--pos, 50%)); background: #fff; }
     .compare .bar { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); pointer-events: none; }
     .compare .bar::after { content: '⇆'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 14px; }
     .compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
     .compare .lbl { position: absolute; bottom: 8px; font-size: 11px; font-weight: 700; background: rgba(0,0,0,.55); color: #fff; padding: 3px 8px; border-radius: 6px; z-index: 1; }
-    .progress { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); min-height: 22px; }
-    .spinner { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--navy); border-radius: 50%; animation: spin .8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .err { color: var(--danger); font-size: 14px; }
     .swatches { display: flex; gap: 8px; align-items: center; }
     .swatches button { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; }
     .swatches button[aria-pressed="true"] { outline: 2px solid var(--navy); outline-offset: 2px; }
-    .tips { background: #fbf8f2; border: 1px solid #efe6d4; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #5c5240; }
-    .tips ul { margin: 6px 0 0 18px; }
 
     .mobile-nav { display: none; }
     @media (max-width: 900px) {
-      .app { grid-template-columns: 1fr; }
+      .app { grid-template-columns: minmax(0, 1fr); align-content: start; }
+      td, th { padding: 8px 6px; }
+      .row-actions { flex-direction: column; align-items: stretch; }
       aside { display: none; }
       .mobile-nav { display: flex; position: sticky; top: 0; z-index: 20; background: var(--navy-deep); padding: 8px; gap: 4px; overflow-x: auto; }
-      .mobile-nav button { flex: 1; background: none; border: 0; color: rgba(255,255,255,.7); padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+      .mobile-nav button { flex: 1; background: none; border: 0; color: rgba(255,255,255,.7); padding: 10px 8px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
       .mobile-nav button[aria-current="page"] { background: rgba(255,255,255,.14); color: #fff; }
       .editor { grid-template-columns: 1fr; }
       .kpis { grid-template-columns: 1fr 1fr; }
       .hide-sm { display: none; }
-      .modes { grid-template-columns: 1fr; }
+      main { padding-bottom: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="login" id="login">
+  <div class="login" id="login" hidden>
     <form id="loginForm">
       <h1>CALIBURN</h1>
       <p class="hint">Área do administrador</p>
-      <div class="field"><label for="pin">PIN de acesso</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></div>
-      <button class="btn btn-primary">Entrar</button>
-      <p class="err" id="loginErr" hidden>PIN incorreto.</p>
-      <p class="hint">PIN inicial: 1234. Troque em Configurações.</p>
+      <div class="field" id="emailField"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username"></div>
+      <div class="field"><label for="pass" id="passLabel">Senha</label><input id="pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" id="loginBtn">Entrar</button>
+      <p class="err" id="loginErr" hidden></p>
+      <p class="hint" id="loginHint"></p>
     </form>
   </div>
 
   <div class="app" id="app" hidden>
     <aside>
       <div class="logo">CALIBURN<small>PAINEL</small></div>
+      <button class="cta" data-view="edit">📸 Fotografar peça</button>
       <button data-view="dash">📊 Visão geral</button>
       <button data-view="products">👕 Produtos</button>
-      <button data-view="edit">📸 Novo produto</button>
       <button data-view="settings">⚙️ Configurações</button>
       <div class="spacer"></div>
       <a href="index.html" target="_blank">Ver site ↗</a>
       <button id="logout">Sair</button>
     </aside>
     <nav class="mobile-nav">
-      <button data-view="dash">Visão geral</button>
+      <button data-view="edit">📸 Fotografar</button>
       <button data-view="products">Produtos</button>
-      <button data-view="edit">+ Novo</button>
+      <button data-view="dash">Resumo</button>
       <button data-view="settings">Ajustes</button>
     </nav>
     <main id="main"></main>
   </div>
 
-  <dialog id="studio" aria-labelledby="studioTitle">
-    <div class="studio">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h2 id="studioTitle">✨ Estúdio IA</h2>
-        <button class="btn btn-ghost btn-sm" id="studioClose">Fechar</button>
-      </div>
-      <div class="modes">
-        <label class="mode"><input type="radio" name="mode" value="studio" checked><b>Foto de estúdio</b><span>Remove fundo, cabide e parede. Roda no seu aparelho, sem custo.</span></label>
-        <label class="mode"><input type="radio" name="mode" value="ghost"><b>Manequim invisível</b><span>IA generativa remove manequim/pessoa e reconstrói a gola por dentro. Requer endpoint configurado.</span></label>
-      </div>
+  <dialog id="cmp" aria-labelledby="cmpTitle">
+    <div class="cmp-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="cmpTitle" style="font-size:18px">Antes × depois</h2><button class="btn btn-ghost btn-sm" id="cmpClose">Fechar</button></div>
       <div class="compare" id="compare">
         <img id="cmpBefore" alt="Antes"><img id="cmpAfter" class="after" alt="Depois">
         <span class="lbl" style="left:8px">ANTES</span><span class="lbl" style="right:8px">DEPOIS</span>
@@ -152,19 +156,13 @@
         <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois" id="cmpRange">
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div class="swatches" id="swatches" aria-label="Cor de fundo">
-          <span class="hint">Fundo:</span>
+        <div class="swatches" id="swatches"><span class="hint">Fundo:</span>
           <button style="background:#f3f1ec" data-bg="#f3f1ec" aria-label="Areia"></button>
           <button style="background:#ffffff" data-bg="#ffffff" aria-label="Branco"></button>
           <button style="background:#e9edf2" data-bg="#e9edf2" aria-label="Cinza azulado"></button>
           <button style="background:#1d3557" data-bg="#1d3557" aria-label="Azul marinho"></button>
         </div>
-        <div class="progress" id="studioProgress"></div>
-      </div>
-      <p class="err" id="studioErr" hidden></p>
-      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
-        <button class="btn btn-ghost" id="studioRun">Processar</button>
-        <button class="btn btn-primary" id="studioApply" disabled>Usar esta foto</button>
+        <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" id="cmpOriginal">Usar foto original</button><button class="btn btn-primary btn-sm" id="cmpOk">Usar tratada</button></div>
       </div>
     </div>
   </dialog>
@@ -173,282 +171,320 @@
 
   <script type="module">
     import * as store from './js/store.js';
-    import { fileToDataURL, composeStudio } from './js/ai.js';
+    import { fileToDataURL, processPhoto, composeStudio } from './js/ai.js';
 
-    const { CATEGORIES, SIZES, brl } = store;
+    const { CATEGORIES, SIZES, brl, REMOTE } = store;
     const $ = (s, r = document) => r.querySelector(s);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); };
+    const toast = (m, ms = 2800) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), ms); };
 
     await store.seedIfEmpty();
     let settings = await store.getSettings();
 
-    // ---------- Login (proteção simples; NÃO é segurança real sem backend) ----------
-    const unlock = () => { $('#login').hidden = true; $('#app').hidden = false; go(location.hash.slice(1) || 'dash'); };
-    if (sessionStorage.getItem('cal_admin') === '1') unlock();
-    $('#loginForm').onsubmit = (e) => {
+    // ---------- Login ----------
+    if (!REMOTE) {
+      $('#emailField').hidden = true;
+      $('#passLabel').textContent = 'PIN de acesso';
+      $('#pass').inputMode = 'numeric';
+      $('#loginHint').textContent = 'Modo demonstração — PIN inicial 1234.';
+    }
+    const showApp = () => { $('#login').hidden = true; $('#app').hidden = false; go(location.hash.slice(1) || 'edit'); };
+    if (await store.isAdmin()) showApp(); else $('#login').hidden = false;
+    $('#loginForm').onsubmit = async (e) => {
       e.preventDefault();
-      if ($('#pin').value === String(settings.adminPin)) { sessionStorage.setItem('cal_admin', '1'); unlock(); }
-      else $('#loginErr').hidden = false;
+      $('#loginBtn').disabled = true; $('#loginErr').hidden = true;
+      try { await store.signIn($('#email').value.trim(), $('#pass').value); showApp(); }
+      catch (err) { $('#loginErr').textContent = err.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : err.message; $('#loginErr').hidden = false; }
+      finally { $('#loginBtn').disabled = false; }
     };
-    $('#logout').onclick = () => { sessionStorage.removeItem('cal_admin'); location.reload(); };
+    $('#logout').onclick = async () => { await store.signOut(); location.hash = ''; location.reload(); };
 
     // ---------- Navegação ----------
     document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => go(b.dataset.view));
-    async function go(view, arg) {
+    const demoBanner = () => REMOTE ? '' : '<div class="demo-banner"><b>Modo demonstração.</b> O que você cadastrar fica só neste aparelho e os clientes não veem. Para publicar de verdade, configure o Supabase (veja o README).</div>';
+    async function go(view) {
+      if (busy() && !confirm('Há fotos sendo processadas ou não publicadas. Sair mesmo assim?')) return;
       const [v, id] = view.split(':');
-      location.hash = view;
+      history.replaceState(null, '', '#' + view);
       document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
-      const views = { dash: viewDash, products: viewProducts, edit: viewEdit, settings: viewSettings };
-      await (views[v] || viewDash)(id || arg);
+      draft = null;
+      await ({ dash: viewDash, products: viewProducts, edit: viewEdit, settings: viewSettings }[v] || viewEdit)(id);
       window.scrollTo(0, 0);
     }
 
     // ---------- Visão geral ----------
     async function viewDash() {
-      const ps = await store.listProducts();
-      const active = ps.filter((p) => p.active).length;
-      const out = ps.filter((p) => p.stock <= 0).length;
-      const promo = ps.filter((p) => p.promoPrice && p.promoPrice < p.price).length;
+      const ps = await store.listProducts({ all: true });
       const low = ps.filter((p) => p.stock > 0 && p.stock <= 3);
-      const noPhoto = ps.filter((p) => !p.images.length || p.demo);
-      $('#main').innerHTML = `
-        <div class="page-head"><h1>Visão geral</h1><button class="btn btn-primary" data-go="edit">📸 Cadastrar produto</button></div>
+      $('#main').innerHTML = `${demoBanner()}
+        <div class="page-head"><h1>Visão geral</h1><button class="btn btn-primary" data-go="edit">📸 Fotografar peça</button></div>
         <div class="kpis">
           <div class="kpi"><span>Produtos</span><b>${ps.length}</b></div>
-          <div class="kpi"><span>Ativos no site</span><b>${active}</b></div>
-          <div class="kpi"><span>Em promoção</span><b>${promo}</b></div>
-          <div class="kpi"><span>Sem estoque</span><b>${out}</b></div>
+          <div class="kpi"><span>No site</span><b>${ps.filter((p) => p.active).length}</b></div>
+          <div class="kpi"><span>Em promoção</span><b>${ps.filter((p) => p.promoPrice && p.promoPrice < p.price).length}</b></div>
+          <div class="kpi"><span>Sem estoque</span><b>${ps.filter((p) => p.stock <= 0).length}</b></div>
         </div>
-        ${!settings.whatsapp ? `<div class="panel" style="margin-bottom:14px;border-color:#efc9c4"><b>⚠️ WhatsApp não configurado.</b> <span class="hint">Sem isso, o botão "Pedir pelo WhatsApp" da vitrine não funciona.</span> <button class="btn btn-sm btn-ghost" data-go="settings">Configurar</button></div>` : ''}
-        <div class="panel" style="margin-bottom:14px">
-          <h3 style="margin-bottom:10px">Estoque baixo</h3>
+        ${!settings.whatsapp ? `<div class="panel" style="margin-bottom:14px;border-color:#efc9c4"><b>⚠️ WhatsApp não configurado.</b> <span class="hint">Sem ele, o botão de pedido da vitrine não funciona.</span> <button class="btn btn-sm btn-ghost" data-go="settings">Configurar</button></div>` : ''}
+        <div class="panel"><h3 style="margin-bottom:10px">Estoque baixo</h3>
           ${low.length ? low.map((p) => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(p.name)}</span><span class="pill warn">${p.stock} un.</span></div>`).join('') : '<p class="hint">Nenhum produto com estoque baixo.</p>'}
-        </div>
-        ${noPhoto.length ? `<div class="panel"><h3 style="margin-bottom:6px">Produtos de exemplo</h3><p class="hint">${noPhoto.length} produto(s) ainda usam ilustração de exemplo. Substitua por fotos reais ou exclua.</p></div>` : ''}`;
+        </div>`;
       $('#main').querySelectorAll('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
     }
 
-    // ---------- Lista de produtos ----------
+    // ---------- Produtos ----------
     async function viewProducts() {
-      const ps = await store.listProducts();
-      $('#main').innerHTML = `
-        <div class="page-head"><h1>Produtos</h1><button class="btn btn-primary" id="newP">📸 Novo produto</button></div>
+      const ps = await store.listProducts({ all: true });
+      $('#main').innerHTML = `${demoBanner()}
+        <div class="page-head"><h1>Produtos</h1><button class="btn btn-primary" data-go="edit">📸 Fotografar peça</button></div>
         <div class="panel" style="padding:8px;overflow-x:auto">
           <table>
             <thead><tr><th></th><th>Produto</th><th class="hide-sm">Categoria</th><th>Preço</th><th class="hide-sm">Estoque</th><th>Status</th><th></th></tr></thead>
             <tbody>${ps.map((p) => `
               <tr data-id="${p.id}">
-                <td><img src="${p.images[0] || ''}" alt=""></td>
+                <td><img src="${esc(p.images[0] || '')}" alt=""></td>
                 <td><b>${esc(p.name)}</b>${p.pinned ? ' 📌' : ''}<div class="hint">${esc((p.colors || []).join(', '))}</div></td>
                 <td class="hide-sm">${esc(p.category)}</td>
                 <td>${p.promoPrice && p.promoPrice < p.price ? `<s class="hint">${brl(p.price)}</s><br>${brl(p.promoPrice)}` : brl(p.price)}</td>
                 <td class="hide-sm">${p.stock}</td>
-                <td><button class="pill ${p.active ? '' : 'off'}" style="border:0;cursor:pointer" data-act="toggle">${p.active ? 'No site' : 'Oculto'}</button></td>
+                <td><button class="pill ${p.active ? '' : 'off'}" style="border:0;cursor:pointer" data-act="toggle" title="Mostrar/ocultar no site">${p.active ? 'No site' : 'Oculto'}</button></td>
                 <td><div class="row-actions"><button class="btn btn-ghost btn-sm" data-act="edit">Editar</button><button class="btn btn-danger btn-sm" data-act="del" aria-label="Excluir">🗑</button></div></td>
-              </tr>`).join('') || '<tr><td colspan="7" class="hint" style="text-align:center;padding:30px">Nenhum produto.</td></tr>'}
+              </tr>`).join('') || '<tr><td colspan="7" class="hint" style="text-align:center;padding:30px">Nenhum produto ainda. Toque em “Fotografar peça”.</td></tr>'}
             </tbody>
           </table>
         </div>`;
-      $('#newP').onclick = () => go('edit');
+      $('#main [data-go]').onclick = () => go('edit');
       $('#main tbody').onclick = async (e) => {
         const b = e.target.closest('[data-act]'); if (!b) return;
         const id = b.closest('tr').dataset.id;
-        const p = await store.getProduct(id);
-        if (b.dataset.act === 'edit') return go('edit:' + id);
-        if (b.dataset.act === 'toggle') { await store.saveProduct({ ...p, active: !p.active }); return viewProducts(); }
-        if (b.dataset.act === 'del' && confirm(`Excluir "${p.name}"? Não dá para desfazer.`)) { await store.deleteProduct(id); toast('Produto excluído.'); viewProducts(); }
+        try {
+          if (b.dataset.act === 'edit') return go('edit:' + id);
+          const p = await store.getProduct(id);
+          if (b.dataset.act === 'toggle') { await store.saveProduct({ ...p, active: !p.active }); toast(p.active ? 'Ocultado do site.' : 'Visível no site.'); return viewProducts(); }
+          if (b.dataset.act === 'del' && confirm(`Excluir "${p.name}"? As fotos também serão apagadas.`)) { await store.deleteProduct(id); toast('Produto excluído.'); viewProducts(); }
+        } catch (err) { toast('Erro: ' + err.message, 5000); }
       };
     }
 
-    // ---------- Cadastro / edição ----------
+    // ---------- Fotografar / editar peça ----------
+    // Cada foto: { original?, cutout?, image, status: 'processing'|'done'|'error'|'saved', msg, mode }
     let draft = null;
+    const aiMode = () => localStorage.getItem('cal_ai_mode') || (REMOTE ? 'ghost' : 'studio');
+    const busy = () => draft && (draft.photos.some((f) => f.status === 'processing') || (draft.dirty && !draft.published));
+
     async function viewEdit(id) {
-      draft = id ? structuredClone(await store.getProduct(id)) : { images: [], sizes: [], colors: [], category: CATEGORIES[0], active: true, stock: 1 };
-      if (!draft) return go('products');
-      $('#main').innerHTML = `
-        <div class="page-head"><h1>${id ? 'Editar produto' : 'Novo produto'}</h1>
-          <div style="display:flex;gap:8px"><button class="btn btn-ghost" id="cancel">Cancelar</button><button class="btn btn-primary" id="save">Salvar</button></div></div>
+      const p = id ? await store.getProduct(id) : null;
+      if (id && !p) return go('products');
+      draft = {
+        id: p?.id, createdAt: p?.createdAt, published: false, dirty: false,
+        photos: (p?.images || []).map((src) => ({ image: src, status: 'saved' })),
+      };
+      const v = p || { sizes: [], colors: [], category: CATEGORIES[0], active: true, stock: 1 };
+      $('#main').innerHTML = `${demoBanner()}
+        <div class="page-head"><h1>${p ? 'Editar peça' : 'Fotografar peça'}</h1></div>
         <div class="editor">
           <div class="panel">
-            <h3 style="margin-bottom:12px">Fotos</h3>
-            <div class="capture">
-              <label><span class="ico">📷</span>Tirar foto<input type="file" accept="image/*" capture="environment" hidden id="camIn"></label>
-              <label><span class="ico">🖼️</span>Escolher da galeria<input type="file" accept="image/*" multiple hidden id="galIn"></label>
+            <div class="seg" role="radiogroup" aria-label="Tratamento da foto">
+              <label><input type="radio" name="aimode" value="ghost" ${aiMode() === 'ghost' ? 'checked' : ''}>👻 Manequim invisível</label>
+              <label><input type="radio" name="aimode" value="studio" ${aiMode() === 'studio' ? 'checked' : ''}>🖼️ Só tirar o fundo</label>
             </div>
+            <label class="shoot"><span class="ico">📷</span>${p ? 'Adicionar foto' : 'Tirar foto da peça'}<small>A IA trata a foto automaticamente</small><input type="file" accept="image/*" capture="environment" hidden id="camIn"></label>
+            <div class="alt-row"><label>ou escolher da galeria<input type="file" accept="image/*" multiple hidden id="galIn"></label></div>
             <div class="photos" id="photos"></div>
-            <div class="tips" style="margin-top:14px">
-              <b>Para a IA acertar de primeira:</b>
+            <div class="tips"><b>Para a IA acertar de primeira:</b>
               <ul>
-                <li>Peça vestida em <b>manequim</b> ou cabide, de frente, inteira no quadro.</li>
-                <li>Fundo liso e contrastante com a peça (parede clara para roupa escura e vice-versa).</li>
-                <li>Luz de frente, sem sombra forte. Evite foto com a peça dobrada.</li>
-                <li>Confira sempre o resultado: a IA generativa pode alterar logo, botão ou textura.</li>
+                <li>Peça vestida no <b>manequim</b>, de frente, inteira no quadro.</li>
+                <li>Fundo liso e contrastante com a peça; luz de frente.</li>
+                <li>Toque na foto tratada para comparar com a original antes de publicar — a IA pode alterar logo, botão ou textura.</li>
               </ul>
             </div>
           </div>
           <div class="panel">
-            <div class="form-grid">
-              <div class="field full"><label for="fName">Nome do produto</label><input id="fName" required placeholder="Ex.: Polo Piquet Essencial" value="${esc(draft.name)}"></div>
-              <div class="field"><label for="fCat">Categoria</label><select id="fCat">${CATEGORIES.map((c) => `<option ${c === draft.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
-              <div class="field"><label for="fStock">Estoque (un.)</label><input id="fStock" type="number" min="0" inputmode="numeric" value="${draft.stock ?? 0}"></div>
-              <div class="field"><label for="fPrice">Preço (R$)</label><input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${draft.price || ''}"></div>
-              <div class="field"><label for="fPromo">Preço promocional (opcional)</label><input id="fPromo" type="number" min="0" step="0.01" inputmode="decimal" value="${draft.promoPrice || ''}"></div>
-              <div class="field full"><label>Tamanhos</label><div class="chips" id="fSizes">${SIZES.map((s) => `<button type="button" class="chip" data-s="${s}" aria-pressed="${draft.sizes.includes(s)}">${s}</button>`).join('')}</div></div>
-              <div class="field full"><label for="fColors">Cores (separe por vírgula)</label><input id="fColors" placeholder="Preto, Azul marinho" value="${esc(draft.colors.join(', '))}"></div>
-              <div class="field full"><label for="fDesc">Descrição</label><textarea id="fDesc" placeholder="Tecido, caimento, composição…">${esc(draft.description)}</textarea></div>
-              <label class="switch"><input type="checkbox" id="fActive" ${draft.active ? 'checked' : ''}> Mostrar no site</label>
-              <label class="switch"><input type="checkbox" id="fPinned" ${draft.pinned ? 'checked' : ''}> Fixar no topo 📌</label>
-            </div>
+            <form class="form-grid" id="pForm" novalidate>
+              <div class="field full"><label for="fName">Nome da peça *</label><input id="fName" required placeholder="Ex.: Polo Piquet Essencial" value="${esc(v.name)}"></div>
+              <div class="field"><label for="fPrice">Preço (R$) *</label><input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${v.price || ''}"></div>
+              <div class="field"><label for="fPromo">Preço promocional</label><input id="fPromo" type="number" min="0" step="0.01" inputmode="decimal" value="${v.promoPrice || ''}"></div>
+              <div class="field"><label for="fCat">Categoria</label><select id="fCat">${CATEGORIES.map((c) => `<option ${c === v.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+              <div class="field"><label for="fStock">Estoque (un.)</label><input id="fStock" type="number" min="0" inputmode="numeric" value="${v.stock ?? 0}"></div>
+              <div class="field full"><label>Tamanhos</label><div class="chips" id="fSizes">${SIZES.map((s) => `<button type="button" class="chip" data-s="${s}" aria-pressed="${v.sizes.includes(s)}">${s}</button>`).join('')}</div></div>
+              <div class="field full"><label for="fColors">Cores (separe por vírgula)</label><input id="fColors" placeholder="Preto, Azul marinho" value="${esc(v.colors.join(', '))}"></div>
+              <div class="field full"><label for="fDesc">Descrição</label><textarea id="fDesc" placeholder="Tecido, caimento, composição…">${esc(v.description)}</textarea></div>
+              <label class="switch"><input type="checkbox" id="fActive" ${v.active ? 'checked' : ''}> Mostrar no site</label>
+              <label class="switch"><input type="checkbox" id="fPinned" ${v.pinned ? 'checked' : ''}> Fixar no topo 📌</label>
+            </form>
           </div>
+        </div>
+        <div class="publish-bar">
+          <span class="status" id="pubStatus"></span>
+          <div style="display:flex;gap:8px">${p ? '<button class="btn btn-ghost" id="cancel">Cancelar</button>' : ''}<button class="btn btn-primary" id="publish">${p ? 'Salvar alterações' : '🚀 Publicar no site'}</button></div>
         </div>`;
-      renderPhotos();
-      $('#fSizes').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); };
-      const addFiles = async (files) => {
-        for (const f of files) {
-          const url = await fileToDataURL(f);
-          draft.images.push(url);
-          renderPhotos();
-          if (files.length === 1) openStudio(draft.images.length - 1); // foto única → abre o estúdio direto
-        }
-      };
+
+      document.querySelectorAll('[name=aimode]').forEach((r) => r.onchange = () => localStorage.setItem('cal_ai_mode', r.value));
+      $('#fSizes').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); draft.dirty = true; } };
+      $('#pForm').oninput = () => { draft.dirty = true; updateStatus(); };
       $('#camIn').onchange = (e) => { addFiles([...e.target.files]); e.target.value = ''; };
       $('#galIn').onchange = (e) => { addFiles([...e.target.files]); e.target.value = ''; };
-      $('#cancel').onclick = () => go('products');
-      $('#save').onclick = saveDraft;
+      $('#publish').onclick = publish;
+      if (p) $('#cancel').onclick = () => go('products');
+      renderPhotos();
+    }
+
+    async function addFiles(files) {
+      const mode = document.querySelector('[name=aimode]:checked').value;
+      draft.dirty = true;
+      const jobs = [];
+      for (const f of files) {
+        const photo = { status: 'processing', msg: 'Preparando…' };
+        draft.photos.push(photo);
+        renderPhotos();
+        jobs.push((async () => {
+          try {
+            photo.original = photo.image = await fileToDataURL(f);
+            renderPhotos();
+            const out = await processPhoto(photo.original, { mode, bg: settings.bgColor, onProgress: (m) => { photo.msg = m; renderPhotos(); } });
+            Object.assign(photo, { cutout: out.cutout, image: out.image, mode: out.mode, status: 'done' });
+            if (out.warning) toast(out.warning, 6000);
+          } catch (err) {
+            Object.assign(photo, { status: 'error', msg: err.message });
+          }
+          renderPhotos();
+        })());
+      }
+      await Promise.all(jobs);
+      if (draft) $('#fName')?.focus({ preventScroll: true });
     }
 
     function renderPhotos() {
-      const el = $('#photos'); if (!el) return;
-      el.innerHTML = draft.images.map((src, i) => `
+      const el = $('#photos'); if (!el || !draft) return;
+      el.innerHTML = draft.photos.map((f, i) => `
         <div class="photo" data-i="${i}">
-          ${i === 0 ? '<span class="badge tag">Capa</span>' : ''}
-          <img src="${src}" alt="Foto ${i + 1}">
+          <div class="img" data-a="cmp">
+            ${f.image ? `<img src="${esc(f.image)}" alt="Foto ${i + 1}">` : '<div style="aspect-ratio:1"></div>'}
+            ${i === 0 ? '<span class="badge tag">Capa</span>' : ''}
+            ${f.status === 'processing' ? `<div class="state"><span class="spinner"></span>${esc(f.msg)}</div>` : ''}
+            ${f.status === 'error' ? `<div class="state err">⚠️ ${esc(f.msg)}<button type="button" class="btn btn-sm btn-ghost" data-a="retry">Tentar de novo</button></div>` : ''}
+            ${f.status === 'done' ? `<span class="ok">${f.mode === 'ghost' ? '👻 Manequim invisível' : (f.image === f.original ? 'Original' : '✨ Fundo removido')}</span>` : ''}
+          </div>
           <div class="acts">
-            <button class="ai" data-a="ai">✨ IA</button>
-            ${i > 0 ? '<button data-a="cover" title="Definir como capa">★</button>' : ''}
-            <button data-a="rm" title="Remover">🗑</button>
+            ${i > 0 ? '<button type="button" data-a="cover" title="Definir como capa">★ Capa</button>' : ''}
+            <button type="button" data-a="rm" title="Remover foto">🗑</button>
           </div>
         </div>`).join('');
-      el.onclick = (e) => {
+      el.onclick = async (e) => {
         const b = e.target.closest('[data-a]'); if (!b) return;
-        const i = +b.closest('[data-i]').dataset.i;
-        if (b.dataset.a === 'ai') openStudio(i);
-        if (b.dataset.a === 'cover') { draft.images.unshift(draft.images.splice(i, 1)[0]); renderPhotos(); }
-        if (b.dataset.a === 'rm') { draft.images.splice(i, 1); renderPhotos(); }
+        const i = +b.closest('[data-i]').dataset.i, f = draft.photos[i];
+        if (b.dataset.a === 'cmp' && f.status === 'done' && f.original) openCompare(f);
+        if (b.dataset.a === 'cover') { draft.photos.unshift(draft.photos.splice(i, 1)[0]); renderPhotos(); }
+        if (b.dataset.a === 'rm') { draft.photos.splice(i, 1); renderPhotos(); }
+        if (b.dataset.a === 'retry') {
+          e.stopPropagation();
+          Object.assign(f, { status: 'processing', msg: 'Tentando de novo…' }); renderPhotos();
+          try {
+            const out = await processPhoto(f.original, { mode: document.querySelector('[name=aimode]:checked').value, bg: settings.bgColor, onProgress: (m) => { f.msg = m; renderPhotos(); } });
+            Object.assign(f, { cutout: out.cutout, image: out.image, mode: out.mode, status: 'done' });
+            if (out.warning) toast(out.warning, 6000);
+          } catch (err) { Object.assign(f, { status: 'error', msg: err.message }); }
+          renderPhotos();
+        }
+        draft.dirty = true; updateStatus();
       };
+      updateStatus();
     }
 
-    async function saveDraft() {
-      const name = $('#fName').value.trim();
-      const price = parseFloat($('#fPrice').value);
-      if (!name) { $('#fName').focus(); return toast('Informe o nome do produto.'); }
-      if (!(price > 0)) { $('#fPrice').focus(); return toast('Informe um preço válido.'); }
-      if (!draft.images.length) return toast('Adicione pelo menos uma foto.');
-      const promo = parseFloat($('#fPromo').value);
-      Object.assign(draft, {
-        name, price,
+    function updateStatus() {
+      const s = $('#pubStatus'); if (!s || !draft) return;
+      const proc = draft.photos.filter((f) => f.status === 'processing').length;
+      const missing = [!draft.photos.some((f) => f.image && f.status !== 'error') && 'foto', !$('#fName').value.trim() && 'nome', !(parseFloat($('#fPrice').value) > 0) && 'preço'].filter(Boolean);
+      s.textContent = proc ? `IA tratando ${proc} foto(s)…` : missing.length ? `Falta: ${missing.join(', ')}` : '✅ Pronto para publicar';
+      $('#publish').disabled = proc > 0;
+    }
+
+    async function publish() {
+      const name = $('#fName').value.trim(), price = parseFloat($('#fPrice').value), promo = parseFloat($('#fPromo').value);
+      const images = draft.photos.filter((f) => f.status !== 'error' && f.image).map((f) => f.image);
+      if (!images.length) return toast('Tire pelo menos uma foto.');
+      if (!name) { $('#fName').focus(); return toast('Informe o nome da peça.'); }
+      if (!(price > 0)) { $('#fPrice').focus(); return toast('Informe o preço.'); }
+      const product = {
+        id: draft.id, createdAt: draft.createdAt, name, price, images,
         promoPrice: promo > 0 && promo < price ? promo : null,
         category: $('#fCat').value,
         stock: parseInt($('#fStock').value, 10) || 0,
         sizes: [...document.querySelectorAll('#fSizes [aria-pressed="true"]')].map((b) => b.dataset.s),
         colors: $('#fColors').value.split(',').map((s) => s.trim()).filter(Boolean),
         description: $('#fDesc').value.trim(),
-        active: $('#fActive').checked,
-        pinned: $('#fPinned').checked,
-        demo: false,
-      });
+        active: $('#fActive').checked, pinned: $('#fPinned').checked,
+      };
+      const btn = $('#publish'); btn.disabled = true;
       try {
-        await store.saveProduct(draft);
-        toast('Produto salvo.');
-        go('products');
+        const saved = await store.saveProduct(product, (m) => { $('#pubStatus').textContent = m; });
+        draft.published = true;
+        const editing = Boolean(draft.id);
+        draft = null;
+        if (editing) { toast('Alterações salvas.'); return go('products'); }
+        $('#main').innerHTML = `
+          <div class="panel done">
+            <img src="${esc(saved.images[0])}" alt="">
+            <h2>${saved.active ? '✅ Publicado!' : '✅ Salvo (oculto)'}</h2>
+            <p class="hint">${saved.active ? (REMOTE ? 'A peça já aparece no site para os clientes.' : 'Modo demonstração: aparece só neste aparelho.') : 'Ative “Mostrar no site” quando quiser publicar.'}</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+              <button class="btn btn-primary" id="next">📸 Fotografar próxima peça</button>
+              <a class="btn btn-ghost" href="index.html" target="_blank">Ver no site ↗</a>
+            </div>
+          </div>`;
+        $('#next').onclick = () => go('edit');
       } catch (err) {
-        toast('Erro ao salvar: ' + (err.message || err));
+        $('#pubStatus').textContent = '';
+        toast('Não foi possível publicar: ' + err.message, 6000);
+        btn.disabled = false;
       }
     }
 
-    // ---------- Estúdio IA ----------
-    let studioIdx = -1, studioOriginal = null, studioCutout = null, studioResult = null, bg = settings.bgColor;
+    // ---------- Comparar / trocar fundo ----------
+    let cmpPhoto = null, cmpBg = settings.bgColor, cmpImage = null;
     const setPos = (v) => $('#compare').style.setProperty('--pos', v + '%');
     $('#cmpRange').oninput = (e) => setPos(e.target.value);
-    function paintSwatches() { document.querySelectorAll('#swatches [data-bg]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bg === bg)); }
-    $('#swatches').onclick = async (e) => {
-      const b = e.target.closest('[data-bg]'); if (!b) return;
-      bg = b.dataset.bg; paintSwatches();
-      if (studioCutout) { studioResult = await composeStudio(studioCutout, { bg }); $('#cmpAfter').src = studioResult; }
-    };
-
-    function openStudio(i) {
-      studioIdx = i; studioOriginal = draft.images[i]; studioResult = studioCutout = null;
-      $('#cmpBefore').src = studioOriginal; $('#cmpAfter').src = studioOriginal;
-      $('#cmpRange').value = 50; setPos(50); paintSwatches();
-      $('#studioProgress').innerHTML = ''; $('#studioErr').hidden = true; $('#studioApply').disabled = true;
-      $('#studioRun').textContent = 'Processar';
-      $('#studio').showModal();
+    function openCompare(f) {
+      cmpPhoto = f; cmpImage = f.image;
+      $('#cmpBefore').src = f.original; $('#cmpAfter').src = f.image;
+      $('#cmpRange').value = 50; setPos(50);
+      $('#swatches').hidden = !f.cutout;
+      paintSwatches(); $('#cmp').showModal();
     }
-    $('#studioClose').onclick = () => $('#studio').close();
-
-    $('#studioRun').onclick = async () => {
-      const mode = document.querySelector('[name=mode]:checked').value;
-      if (mode === 'ghost' && !settings.aiEndpoint) {
-        $('#studioErr').textContent = 'Manequim invisível precisa de um endpoint de IA. Configure em Configurações → Endpoint de IA, ou use "Foto de estúdio".';
-        $('#studioErr').hidden = false; return;
-      }
-      $('#studioRun').disabled = true; $('#studioApply').disabled = true; $('#studioErr').hidden = true;
-      const prog = (m) => $('#studioProgress').innerHTML = `<span class="spinner"></span>${esc(m)}`;
-      try {
-        // Guardamos o recorte (sem fundo) para poder trocar a cor do fundo sem reprocessar.
-        const { removeBackground, ghostMannequin } = await import('./js/ai.js');
-        let src = studioOriginal;
-        if (mode === 'ghost') src = await ghostMannequin(src, settings.aiEndpoint, prog);
-        prog('Removendo fundo…');
-        studioCutout = await removeBackground(src, prog);
-        prog('Montando foto de estúdio…');
-        studioResult = await composeStudio(studioCutout, { bg });
-        $('#cmpAfter').src = studioResult;
-        $('#studioProgress').textContent = '✅ Pronto. Arraste para comparar.';
-        $('#studioApply').disabled = false;
-        $('#studioRun').textContent = 'Processar de novo';
-      } catch (err) {
-        $('#studioProgress').textContent = '';
-        $('#studioErr').textContent = err.message || String(err);
-        $('#studioErr').hidden = false;
-      } finally {
-        $('#studioRun').disabled = false;
-      }
+    function paintSwatches() { document.querySelectorAll('#swatches [data-bg]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bg === cmpBg)); }
+    $('#swatches').onclick = async (e) => {
+      const b = e.target.closest('[data-bg]'); if (!b || !cmpPhoto?.cutout) return;
+      cmpBg = b.dataset.bg; paintSwatches();
+      cmpImage = await composeStudio(cmpPhoto.cutout, { bg: cmpBg }); $('#cmpAfter').src = cmpImage;
     };
-    $('#studioApply').onclick = () => {
-      draft.images[studioIdx] = studioResult;
-      renderPhotos(); $('#studio').close(); toast('Foto tratada aplicada.');
-    };
+    $('#cmpOk').onclick = () => { cmpPhoto.image = cmpImage; $('#cmp').close(); renderPhotos(); };
+    $('#cmpOriginal').onclick = () => { cmpPhoto.image = cmpPhoto.original; $('#cmp').close(); renderPhotos(); };
+    $('#cmpClose').onclick = () => $('#cmp').close();
 
     // ---------- Configurações ----------
     async function viewSettings() {
       settings = await store.getSettings();
-      $('#main').innerHTML = `
+      $('#main').innerHTML = `${demoBanner()}
         <div class="page-head"><h1>Configurações</h1></div>
         <div class="panel" style="display:grid;gap:16px;max-width:640px">
           <div class="field"><label for="sWa">WhatsApp da loja (com DDI e DDD, só números)</label><input id="sWa" inputmode="numeric" placeholder="5562999999999" value="${esc(settings.whatsapp)}"><span class="hint">Usado nos botões de pedido da vitrine.</span></div>
-          <div class="field"><label for="sPin">PIN do painel</label><input id="sPin" type="password" inputmode="numeric" value="${esc(settings.adminPin)}"></div>
-          <div class="field"><label for="sAi">Endpoint de IA — manequim invisível (opcional)</label><input id="sAi" type="url" placeholder="https://caliburn-ghost.SEU-USUARIO.workers.dev" value="${esc(settings.aiEndpoint)}"><span class="hint">URL do worker em <code>worker/ghost-mannequin.js</code>. A chave da API fica no worker, nunca aqui.</span></div>
+          ${REMOTE ? '' : `<div class="field"><label for="sPin">PIN do painel</label><input id="sPin" type="password" inputmode="numeric" value="${esc(settings.adminPin)}"></div>`}
           <div class="field"><label for="sBg">Cor de fundo padrão das fotos</label><input id="sBg" type="color" value="${esc(settings.bgColor)}" style="height:44px;padding:4px"></div>
           <div><button class="btn btn-primary" id="sSave">Salvar configurações</button></div>
         </div>
         <div class="panel" style="display:grid;gap:12px;max-width:640px;margin-top:14px">
-          <h3>Backup</h3>
-          <p class="hint">Neste protótipo os dados ficam salvos <b>neste navegador</b>. Exporte para levar o catálogo para outro aparelho.</p>
+          <h3>Backup do catálogo</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-ghost" id="exp">⬇️ Exportar catálogo</button>
-            <label class="btn btn-ghost">⬆️ Importar catálogo<input type="file" accept="application/json" hidden id="imp"></label>
+            <button class="btn btn-ghost" id="exp">⬇️ Exportar</button>
+            <label class="btn btn-ghost">⬆️ Importar<input type="file" accept="application/json" hidden id="imp"></label>
           </div>
         </div>`;
       $('#sSave').onclick = async () => {
         const wa = $('#sWa').value.replace(/\D/g, '');
         if (wa && (wa.length < 12 || wa.length > 13)) return toast('WhatsApp inválido. Ex.: 5562999999999');
-        if ($('#sPin').value.length < 4) return toast('O PIN precisa ter pelo menos 4 dígitos.');
-        await store.saveSettings({ whatsapp: wa, adminPin: $('#sPin').value, aiEndpoint: $('#sAi').value.trim(), bgColor: $('#sBg').value });
-        settings = await store.getSettings(); bg = settings.bgColor;
-        toast('Configurações salvas.');
+        const patch = { whatsapp: wa, bgColor: $('#sBg').value };
+        if (!REMOTE) { if ($('#sPin').value.length < 4) return toast('O PIN precisa ter pelo menos 4 dígitos.'); patch.adminPin = $('#sPin').value; }
+        try { await store.saveSettings(patch); settings = await store.getSettings(); cmpBg = settings.bgColor; toast('Configurações salvas.'); }
+        catch (err) { toast('Erro: ' + err.message, 5000); }
       };
       $('#exp').onclick = async () => {
         const blob = new Blob([JSON.stringify(await store.exportAll())], { type: 'application/json' });
@@ -456,10 +492,12 @@
         a.click(); URL.revokeObjectURL(a.href);
       };
       $('#imp').onchange = async (e) => {
-        try { await store.importAll(JSON.parse(await e.target.files[0].text())); toast('Catálogo importado.'); viewSettings(); }
-        catch (err) { toast('Falha ao importar: ' + err.message); }
+        try { await store.importAll(JSON.parse(await e.target.files[0].text())); toast('Catálogo importado.'); }
+        catch (err) { toast('Falha ao importar: ' + err.message, 5000); }
       };
     }
+
+    window.addEventListener('beforeunload', (e) => { if (busy()) e.preventDefault(); });
   </script>
 </body>
 </html>

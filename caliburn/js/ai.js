@@ -3,11 +3,15 @@
 // Etapa 1 — Remoção de fundo (LOCAL, gratuita): roda no próprio navegador com
 //           @imgly/background-removal. Remove fundo, cabide, parede, chão.
 // Etapa 2 — Manequim invisível (IA GENERATIVA, opcional): envia a foto para um
-//           endpoint seu (ver worker/ghost-mannequin.js) que pede a um modelo de
+//           servidor que pede a um modelo de
 //           edição de imagem para remover manequim/pessoa e reconstruir a parte
-//           interna da gola. Requer chave de API no servidor — nunca no navegador.
+//           interna da gola. Roda na Edge Function do Supabase
+//           (supabase/functions/ghost-mannequin) — a chave nunca vai ao navegador.
 // Etapa 3 — Composição de estúdio (LOCAL): recorta, centraliza em 1:1, aplica
 //           fundo neutro e sombra suave, padronizando todas as fotos da loja.
+
+import { invokeFunction } from './store.js';
+import { GHOST_FUNCTION } from './config.js';
 
 const BG_REMOVAL_URL = 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm';
 let bgLib = null;
@@ -52,17 +56,10 @@ export async function removeBackground(dataURL, onProgress = () => {}) {
   return blobToDataURL(blob);
 }
 
-export async function ghostMannequin(dataURL, endpoint, onProgress = () => {}) {
-  if (!endpoint) throw new Error('Configure o endpoint de manequim invisível em Configurações.');
-  onProgress('Enviando para a IA generativa…');
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ image: dataURL }),
-  });
-  if (!res.ok) throw new Error(`Endpoint respondeu ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const { image } = await res.json();
-  if (!image) throw new Error('Endpoint não retornou imagem.');
+export async function ghostMannequin(dataURL, onProgress = () => {}) {
+  onProgress('IA criando o manequim invisível (10–30 s)…');
+  const { image } = await invokeFunction(GHOST_FUNCTION, { image: dataURL });
+  if (!image) throw new Error('A IA não devolveu imagem.');
   return image;
 }
 
@@ -119,12 +116,16 @@ export async function composeStudio(cutoutDataURL, { bg = '#f3f1ec', size = 1200
   return out.toDataURL('image/webp', 0.9);
 }
 
-// Fluxo completo. mode: 'studio' (só local) | 'ghost' (generativa + local)
-export async function processPhoto(dataURL, { mode = 'studio', endpoint = '', bg, onProgress = () => {} } = {}) {
-  let working = dataURL;
-  if (mode === 'ghost') working = await ghostMannequin(working, endpoint, onProgress);
+// Fluxo completo usado pelo painel. Retorna { cutout, image, mode, warning }.
+// mode 'ghost' tenta a IA generativa; se ela falhar, cai para 'studio' e avisa.
+export async function processPhoto(dataURL, { mode = 'studio', bg, onProgress = () => {} } = {}) {
+  let src = dataURL, used = mode, warning = '';
+  if (mode === 'ghost') {
+    try { src = await ghostMannequin(dataURL, onProgress); }
+    catch (e) { used = 'studio'; warning = `Manequim invisível indisponível (${e.message}). Usei a foto de estúdio.`; }
+  }
   onProgress('Removendo fundo…');
-  const cutout = await removeBackground(working, onProgress);
+  const cutout = await removeBackground(src, onProgress);
   onProgress('Montando foto de estúdio…');
-  return composeStudio(cutout, { bg });
+  return { cutout, image: await composeStudio(cutout, { bg }), mode: used, warning };
 }

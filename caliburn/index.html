@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
+  <script src="vendor/supabase.js"></script>
   <style>
     header.top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
@@ -202,8 +203,13 @@
     $('#yr').textContent = new Date().getFullYear();
 
     await seedIfEmpty();
-    const settings = await getSettings();
-    let products = (await listProducts()).filter((p) => p.active);
+    let settings = { whatsapp: '' }, products = [];
+    try {
+      [settings, products] = await Promise.all([getSettings(), listProducts()]);
+    } catch (err) {
+      console.error(err);
+      document.querySelector('#grid').innerHTML = '<p class="empty" style="grid-column:1/-1">Não foi possível carregar os produtos agora. Tente recarregar a página.</p>';
+    }
     let cat = 'Todos', q = '';
 
     const wa = (text) => settings.whatsapp
@@ -275,7 +281,13 @@
     $('#pdClose').onclick = () => $('#pdDialog').close();
     $('#pdDialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
-    renderFilters(); renderGrid();
+    if (products.length || !document.querySelector('#grid .empty')) { renderFilters(); renderGrid(); }
+
+    // Quando o cliente volta para a aba, busca peças recém-publicadas.
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState !== 'visible') return;
+      try { products = await listProducts(); renderFilters(); renderGrid(); } catch { /* mantém a lista atual */ }
+    });
   </script>
 </body>
 </html>
