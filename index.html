@@ -299,6 +299,88 @@
     .contact-card p { color: var(--muted); font-size: 15px; }
     .contact-card .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
 
+    /* Diagnóstico */
+    .pains { display: grid; gap: 12px; }
+    @media (min-width: 860px) { .pains { grid-template-columns: 1fr 1fr; } }
+    .pain {
+      display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 14px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--card); transition: border-color .15s ease, background .15s ease;
+    }
+    .pain:hover { border-color: var(--line-hi); }
+    .pain input { position: absolute; opacity: 0; pointer-events: none; }
+    .pain .box {
+      flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 7px; border: 1.5px solid var(--line-hi);
+      display: grid; place-items: center; color: transparent; transition: all .15s ease;
+    }
+    .pain .box svg { width: 14px; height: 14px; }
+    .pain span.t { font-size: 15.5px; color: #C9D0DA; }
+    .pain.on { border-color: var(--accent-line); background: linear-gradient(160deg, rgba(233,176,79,.08), var(--card) 70%); }
+    .pain.on .box { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .pain.on span.t { color: var(--text); }
+    .pain:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .diag-result {
+      margin-top: 18px; padding: 20px; border-radius: 16px; border: 1px dashed var(--line-hi);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .diag-result.has { border-style: solid; border-color: var(--accent-line); background: var(--accent-soft); }
+    .diag-result p { font-size: 16px; color: var(--muted); }
+    .diag-result.has p { color: var(--text); }
+    .diag-result b { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
+    .diag-result .btn { display: none; }
+    .diag-result.has .btn { display: inline-flex; }
+
+    /* Calculadora */
+    .calc { display: grid; gap: 18px; }
+    @media (min-width: 900px) { .calc { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    .calc-in, .calc-out { padding: 24px 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
+    .field + .field { margin-top: 22px; }
+    .field label { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; color: #C9D0DA; }
+    .field label output { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 14px; white-space: nowrap; }
+    .field input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--accent); height: 24px; }
+    .calc-out { display: flex; flex-direction: column; gap: 18px; border-color: var(--accent-line); background: linear-gradient(160deg, rgba(233,176,79,.09), var(--card) 65%); }
+    .calc-big small { display: block; font-size: 13px; color: var(--muted); }
+    .calc-big b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 6vw, 46px); font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; margin-top: 4px; }
+    .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .calc-row div { padding: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .calc-row small { display: block; font-size: 12.5px; color: var(--muted); }
+    .calc-row b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-top: 2px; }
+    .calc-note { font-size: 12.5px; color: var(--faint); }
+
+    /* Antes / depois nos cases */
+    .ba { margin-top: 20px; display: grid; gap: 10px; align-items: stretch; }
+    @media (min-width: 720px) { .ba { grid-template-columns: 1fr auto 1fr; } }
+    .ba > div { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+    .ba > div.after { border-color: rgba(124,201,168,.3); background: var(--ok-soft); }
+    .ba small { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+    .ba .after small { color: var(--ok); }
+    .ba p { margin-top: 4px; font-size: 15px; color: #C9D0DA; }
+    .ba .after p { color: var(--text); font-weight: 500; }
+    .ba .arrow { display: grid; place-items: center; color: var(--accent); font-size: 20px; transform: rotate(90deg); }
+    @media (min-width: 720px) { .ba .arrow { transform: none; } }
+    details.more { margin-top: 18px; }
+    details.more summary {
+      list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--accent); padding: 8px 0;
+    }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; font-size: 16px; }
+    details.more[open] summary::after { content: "−"; }
+    details.more .story { margin-top: 10px; }
+
+    /* História */
+    .story-text { max-width: 760px; font-size: clamp(17px, 2.1vw, 19.5px); line-height: 1.7; color: #C9D0DA; margin-bottom: 40px; }
+    .story-text strong { color: var(--text); font-weight: 600; }
+    .story-text em { font-style: normal; color: var(--accent); }
+
+    /* FAQ */
+    .faq { display: grid; gap: 12px; max-width: 860px; }
+    .faq details { border-radius: 14px; border: 1px solid var(--line); background: var(--card); padding: 4px 20px; }
+    .faq summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq p { padding: 0 0 18px; color: var(--muted); font-size: 15.5px; }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--faint); text-align: center; }
 
     /* Toast */
@@ -337,9 +419,9 @@
 
       <nav class="nav-links" aria-label="Principal">
         <a href="#cases" data-i18n="nav_cases">Cases</a>
-        <a href="#como-trabalho" data-i18n="nav_process">Como trabalho</a>
+        <a href="#calculadora" data-i18n="nav_calc">Calculadora</a>
         <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
-        <a href="#stack" data-i18n="nav_stack">Ferramentas</a>
+        <a href="#faq" data-i18n="nav_faq">Dúvidas</a>
       </nav>
 
       <div class="nav-right">
@@ -354,9 +436,9 @@
     </div>
     <div id="mobile-menu">
       <a href="#cases" data-i18n="nav_cases">Cases</a>
-      <a href="#como-trabalho" data-i18n="nav_process">Como trabalho</a>
+      <a href="#calculadora" data-i18n="nav_calc">Calculadora</a>
       <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
-      <a href="#stack" data-i18n="nav_stack">Ferramentas</a>
+      <a href="#faq" data-i18n="nav_faq">Dúvidas</a>
       <a href="#contato" data-i18n="nav_contact" style="color: var(--accent);">Fale comigo</a>
     </div>
   </header>
@@ -368,16 +450,16 @@
         <div>
           <span class="pill"><span class="dot"></span><span data-i18n="hero_pill">Disponível para projetos e vagas · Goiânia, GO</span></span>
           <p class="hero-name"><strong>Eduardo Reis</strong> · <span data-i18n="hero_role">Automação de Processos (RPA & IA) e TOTVS Protheus</span></p>
-          <h1 data-i18n="hero_title">Automação de processos para quem <em>vive dentro do ERP.</em></h1>
-          <p class="hero-sub" data-i18n="hero_sub">Tenho <strong>4 anos de experiência no TOTVS Protheus</strong>, como comprador sênior e como suporte PJ. Conheço o retrabalho por dentro, e construo a automação que acaba com ele.</p>
+          <h1 data-i18n="hero_title">Sua equipe não precisa digitar <em>o que o sistema já sabe.</em></h1>
+          <p class="hero-sub" data-i18n="hero_sub">Eu automatizo rotinas de ERP, cobrança e atendimento. São <strong>4 anos de experiência no TOTVS Protheus</strong>, como comprador sênior e como suporte PJ, então conheço o retrabalho por dentro, e sei onde ele está escondido.</p>
 
           <div class="hero-ctas">
             <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener noreferrer">
               <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.42-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.48-8.4z"/></svg>
               <span data-i18n="cta_automate">Tenho um processo para automatizar</span>
             </a>
-            <a class="btn btn-ghost" href="#cases">
-              <span data-i18n="cta_cases">Ver cases</span>
+            <a class="btn btn-ghost" href="#calculadora">
+              <span data-i18n="cta_calc">Quanto custa o trabalho manual?</span>
               <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
             </a>
           </div>
@@ -449,13 +531,36 @@
       </div>
     </div>
 
-    <!-- Cases -->
-    <section class="block" id="cases">
+    <!-- Diagnóstico -->
+    <section class="block" id="diagnostico">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="eyebrow mono" data-i18n="cases_eyebrow">01 · Cases</p>
+          <p class="eyebrow mono" data-i18n="diag_eyebrow">01 · Diagnóstico rápido</p>
+          <h2 class="sec-title" data-i18n="diag_title">Algum destes acontece na sua empresa?</h2>
+          <p class="sec-lead" data-i18n="diag_lead">Marque o que for verdade. Cada item é um processo que dá para automatizar.</p>
+        </div>
+        <div class="pains">
+          <label class="pain reveal"><input type="checkbox" data-pain="1"><span class="box"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" data-i18n="pain1">Alguém digita no ERP os dados de uma nota fiscal que já chegou em PDF ou XML.</span></label>
+          <label class="pain reveal"><input type="checkbox" data-pain="2"><span class="box"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" data-i18n="pain2">O relatório do mês leva dias porque depende de juntar planilhas à mão.</span></label>
+          <label class="pain reveal"><input type="checkbox" data-pain="3"><span class="box"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" data-i18n="pain3">A cobrança só acontece quando alguém lembra de mandar mensagem.</span></label>
+          <label class="pain reveal"><input type="checkbox" data-pain="4"><span class="box"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" data-i18n="pain4">O cliente pergunta o dia inteiro em que etapa está o pedido.</span></label>
+          <label class="pain reveal"><input type="checkbox" data-pain="5"><span class="box"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" data-i18n="pain5">Documentos chegam por e-mail e alguém separa um por um.</span></label>
+          <label class="pain reveal"><input type="checkbox" data-pain="6"><span class="box"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><span class="t" data-i18n="pain6">Depois das 18h, ninguém responde o WhatsApp da empresa.</span></label>
+        </div>
+        <div class="diag-result" id="diag-result" aria-live="polite">
+          <p id="diag-text"></p>
+          <a class="btn btn-primary" id="diag-btn" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="diag_btn">Quero automatizar isso</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section class="block alt" id="cases">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow mono" data-i18n="cases_eyebrow">02 · Cases</p>
           <h2 class="sec-title" data-i18n="cases_title">Problemas reais, resolvidos e em uso</h2>
-          <p class="sec-lead" data-i18n="cases_lead">Cada case mostra o problema, a decisão que tomei, como executei e o que mudou depois.</p>
+          <p class="sec-lead" data-i18n="cases_lead">Quatro soluções funcionando hoje em empresas de verdade. Veja o antes e o depois, e abra o case para ver como foi feito.</p>
         </div>
 
         <div class="cases">
@@ -468,12 +573,20 @@
             </div>
             <h3 data-i18n="c1_title">Relatórios de Compras e Financeiro que se montam sozinhos</h3>
             <p class="case-ctx" data-i18n="c1_ctx">TOTVS Protheus · módulos SIGACOM e SIGAFIN</p>
-            <dl class="story">
+            <div class="ba">
+              <div><small data-i18n="l_before">Antes</small><p data-i18n="c1_before">Exportar do Protheus e montar o relatório à mão a cada fechamento.</p></div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="after"><small data-i18n="l_after">Depois</small><p data-i18n="c1_after">Relatório gerado automaticamente a partir dos dados do ERP.</p></div>
+            </div>
+            <details class="more">
+              <summary data-i18n="read_case">Ler o case completo</summary>
+              <dl class="story">
               <div><dt data-i18n="l_problem">Problema</dt><dd data-i18n="c1_p">Os indicadores de compras, suprimentos e financeiro dependiam de exportar dados do Protheus e consolidar tudo à mão em planilhas. Cada fechamento repetia o mesmo trabalho, e um erro de cópia ia direto para a decisão da gestão.</dd></div>
               <div><dt data-i18n="l_decision">Decisão</dt><dd data-i18n="c1_d">Em vez de esperar por uma ferramenta de BI nova, automatizei em cima do que a equipe já usava: as exportações do Protheus e o Excel. Ninguém precisou aprender um sistema novo para ver os números.</dd></div>
               <div><dt data-i18n="l_execution">Execução</dt><dd data-i18n="c1_e">Scripts em Python com openpyxl leem as exportações de Compras (SIGACOM) e Financeiro (SIGAFIN), cruzam as informações e geram painéis de indicadores já formatados.</dd></div>
               <div class="impact"><dt data-i18n="l_impact">Impacto</dt><dd data-i18n="c1_i">A consolidação manual deixou de existir: o relatório sai pronto a partir dos dados do ERP, sem retrabalho e sem erro de digitação entre uma planilha e outra.</dd></div>
             </dl>
+            </details>
             <div class="tags"><span class="tag">Python</span><span class="tag">openpyxl</span><span class="tag">Excel</span><span class="tag">TOTVS Protheus</span></div>
           </article>
 
@@ -486,12 +599,20 @@
             </div>
             <h3 data-i18n="c2_title">Jorge: o agente que cobra e atende pelo WhatsApp</h3>
             <p class="case-ctx" data-i18n="c2_ctx">CobraAPI · cobrança e atendimento automatizados</p>
-            <dl class="story">
+            <div class="ba">
+              <div><small data-i18n="l_before">Antes</small><p data-i18n="c2_before">Lembretes de cobrança enviados um a um, e ninguém respondendo fora do horário.</p></div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="after"><small data-i18n="l_after">Depois</small><p data-i18n="c2_after">Lembretes automáticos e atendimento 24 horas no WhatsApp.</p></div>
+            </div>
+            <details class="more">
+              <summary data-i18n="read_case">Ler o case completo</summary>
+              <dl class="story">
               <div><dt data-i18n="l_problem">Problema</dt><dd data-i18n="c2_p">Lembretes de vencimento e as primeiras conversas de cobrança dependiam de alguém enviando mensagem por mensagem. Fora do horário comercial, o cliente ficava sem resposta.</dd></div>
               <div><dt data-i18n="l_decision">Decisão</dt><dd data-i18n="c2_d">Integrei pela API oficial da Meta (WhatsApp Cloud API), e não por soluções não oficiais, para não colocar o número da empresa em risco de bloqueio. O agente cuida das conversas padrão e deixa as exceções para uma pessoa.</dd></div>
               <div><dt data-i18n="l_execution">Execução</dt><dd data-i18n="c2_e">Agente conversacional no Botpress com disparo automático de lembretes de vencimento, fluxo de negociação inicial e atendimento contínuo. Código versionado no GitHub.</dd></div>
               <div class="impact"><dt data-i18n="l_impact">Impacto</dt><dd data-i18n="c2_i">Os lembretes saem no prazo sem ninguém disparar à mão, e o atendimento funciona 24 horas por dia, 7 dias por semana.</dd></div>
             </dl>
+            </details>
             <div class="tags"><span class="tag">Botpress</span><span class="tag">WhatsApp Cloud API</span><span class="tag">APIs REST</span><span class="tag">GitHub</span></div>
           </article>
 
@@ -504,12 +625,20 @@
             </div>
             <h3 data-i18n="c3_title">Automações que tiram a digitação da rotina administrativa</h3>
             <p class="case-ctx" data-i18n="c3_ctx">RPA · orquestração de agentes de IA</p>
-            <dl class="story">
+            <div class="ba">
+              <div><small data-i18n="l_before">Antes</small><p data-i18n="c3_before">Informação redigitada e documentos separados à mão.</p></div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="after"><small data-i18n="l_after">Depois</small><p data-i18n="c3_after">Documento lido, classificado e encaminhado sem redigitação.</p></div>
+            </div>
+            <details class="more">
+              <summary data-i18n="read_case">Ler o case completo</summary>
+              <dl class="story">
               <div><dt data-i18n="l_problem">Problema</dt><dd data-i18n="c3_p">Rotinas administrativas exigiam digitar à mão informações que já existiam em outro lugar, e a triagem de documentos tomava o tempo de quem deveria estar no trabalho principal.</dd></div>
               <div><dt data-i18n="l_decision">Decisão</dt><dd data-i18n="c3_d">Usei o n8n para orquestrar os fluxos, o que deixa cada etapa visível e fácil de ajustar, e coloquei IA só onde regra fixa não resolve: ler e classificar documentos.</dd></div>
               <div><dt data-i18n="l_execution">Execução</dt><dd data-i18n="c3_e">Pipeline conectando scripts Python, webhooks, n8n e modelos de IA via APIs REST. O documento entra, é lido e classificado, e a informação segue para onde precisa sem redigitação.</dd></div>
               <div class="impact"><dt data-i18n="l_impact">Impacto</dt><dd data-i18n="c3_i">A digitação manual nessas etapas foi eliminada e a triagem de documentos ficou mais rápida, liberando a equipe para o que exige análise.</dd></div>
             </dl>
+            </details>
             <div class="tags"><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">RPA</span><span class="tag" data-i18n="t_llm">LLMs & APIs REST</span></div>
           </article>
 
@@ -522,14 +651,58 @@
             </div>
             <h3 data-i18n="c4_title">Reis Shoes: vitrine, agendamento e acompanhamento em um só lugar</h3>
             <p class="case-ctx" data-i18n="c4_ctx">Lavanderia e restauração premium de tênis · Goiânia</p>
-            <dl class="story">
+            <div class="ba">
+              <div><small data-i18n="l_before">Antes</small><p data-i18n="c4_before">Cliente perguntando por mensagem em que etapa está o pedido.</p></div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="after"><small data-i18n="l_after">Depois</small><p data-i18n="c4_after">Cliente agenda e acompanha o pedido sozinho.</p></div>
+            </div>
+            <details class="more">
+              <summary data-i18n="read_case">Ler o case completo</summary>
+              <dl class="story">
               <div><dt data-i18n="l_problem">Problema</dt><dd data-i18n="c4_p">A empresa precisava vender online, organizar coletas e entregas e parar de responder sempre a mesma pergunta do cliente: em que etapa está o meu tênis?</dd></div>
               <div><dt data-i18n="l_decision">Decisão</dt><dd data-i18n="c4_d">Juntei vitrine, agendamento e acompanhamento do pedido num só sistema, pensado primeiro para o celular, que é por onde o cliente chega.</dd></div>
               <div><dt data-i18n="l_execution">Execução</dt><dd data-i18n="c4_e">Plataforma web e app complementar em React (Lovable), JavaScript e Tailwind CSS, com agendamento de coleta e entrega e acompanhamento do status da higienização.</dd></div>
               <div class="impact"><dt data-i18n="l_impact">Impacto</dt><dd data-i18n="c4_i">O cliente agenda e acompanha o pedido sozinho, e a loja tem uma vitrine própria para transformar visitas em pedidos.</dd></div>
             </dl>
+            </details>
             <div class="tags"><span class="tag">React / Lovable</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">UX/UI</span></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora -->
+    <section class="block" id="calculadora">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow mono" data-i18n="calc_eyebrow">03 · Calculadora</p>
+          <h2 class="sec-title" data-i18n="calc_title">Quanto custa a tarefa manual?</h2>
+          <p class="sec-lead" data-i18n="calc_lead">Pense em uma tarefa repetitiva da sua equipe e ajuste os números. O resultado costuma assustar.</p>
+        </div>
+        <div class="calc">
+          <div class="calc-in reveal">
+            <div class="field">
+              <label for="c-hours"><span data-i18n="calc_hours">Horas por semana na tarefa (por pessoa)</span><output id="o-hours">5 h</output></label>
+              <input type="range" id="c-hours" min="1" max="40" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="c-people"><span data-i18n="calc_people">Pessoas que fazem a tarefa</span><output id="o-people">2</output></label>
+              <input type="range" id="c-people" min="1" max="20" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="c-cost"><span data-i18n="calc_cost">Custo de uma hora de trabalho</span><output id="o-cost">R$ 30</output></label>
+              <input type="range" id="c-cost" min="15" max="200" step="5" value="30">
+            </div>
+          </div>
+          <div class="calc-out reveal" aria-live="polite">
+            <div class="calc-big"><small data-i18n="calc_year">Custo por ano dessa tarefa</small><b id="r-money">R$ 14.400</b></div>
+            <div class="calc-row">
+              <div><small data-i18n="calc_h_year">Horas por ano</small><b id="r-hours">480 h</b></div>
+              <div><small data-i18n="calc_days">Dias inteiros de trabalho</small><b id="r-days">60</b></div>
+            </div>
+            <p class="calc-note" data-i18n="calc_note">Estimativa simples: 48 semanas de trabalho por ano e jornada de 8 horas. Não inclui o custo dos erros de digitação.</p>
+            <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="calc_btn">Quero reduzir esse número</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -538,7 +711,7 @@
     <section class="block alt" id="como-trabalho">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="eyebrow mono" data-i18n="proc_eyebrow">02 · Como trabalho</p>
+          <p class="eyebrow mono" data-i18n="proc_eyebrow">04 · Como trabalho</p>
           <h2 class="sec-title" data-i18n="proc_title">Do processo manual à automação em uso</h2>
           <p class="sec-lead" data-i18n="proc_lead">Para empresas e agências que precisam de alguém que entenda a operação antes de escrever código.</p>
         </div>
@@ -555,10 +728,12 @@
     <section class="block" id="trajetoria">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="eyebrow mono" data-i18n="path_eyebrow">03 · Trajetória</p>
+          <p class="eyebrow mono" data-i18n="path_eyebrow">05 · Minha história</p>
           <h2 class="sec-title" data-i18n="path_title">Do atendimento ao ERP, do ERP à automação</h2>
-          <p class="sec-lead" data-i18n="path_lead">Cada etapa explica a próxima: primeiro vivi o processo manual, depois passei a automatizá-lo.</p>
+          
         </div>
+
+        <p class="story-text reveal" data-i18n="path_story">Comecei no atendimento, organizando agendas e separando demandas. Depois passei <strong>mais de três anos dentro do TOTVS Protheus</strong> como comprador: lançando notas, conferindo impostos e montando relatórios. Também dei suporte ao sistema como PJ. Foi ali que eu vi quanto tempo uma equipe perde <em>redigitando o que o sistema já tem</em>. Hoje eu faço o caminho contrário: entro no processo, encontro o retrabalho e automatizo.</p>
 
         <div class="timeline">
           <article class="tl reveal">
@@ -607,7 +782,7 @@
     <section class="block alt" id="stack">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="eyebrow mono" data-i18n="stack_eyebrow">04 · Ferramentas</p>
+          <p class="eyebrow mono" data-i18n="stack_eyebrow">06 · Ferramentas</p>
           <h2 class="sec-title" data-i18n="stack_title">O que uso, agrupado pelo que resolve</h2>
         </div>
         <div class="stack">
@@ -635,11 +810,27 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="block" id="contato">
+    <!-- FAQ -->
+    <section class="block" id="faq">
       <div class="wrap">
         <div class="sec-head reveal">
-          <p class="eyebrow mono" data-i18n="ct_eyebrow">05 · Contato</p>
+          <p class="eyebrow mono" data-i18n="faq_eyebrow">07 · Dúvidas</p>
+          <h2 class="sec-title" data-i18n="faq_title">Perguntas que costumam aparecer</h2>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary data-i18n="q1">Preciso trocar de ERP ou de sistema?</summary><p data-i18n="a1">Não. A automação trabalha em cima do que a sua equipe já usa: Protheus, planilhas, e-mail ou WhatsApp.</p></details>
+          <details class="reveal"><summary data-i18n="q2">Minha empresa é pequena. Vale a pena?</summary><p data-i18n="a2">Vale quando a tarefa se repete toda semana. Use a calculadora acima: se o custo anual for maior do que você imaginava, já é um bom começo de conversa.</p></details>
+          <details class="reveal"><summary data-i18n="q3">Por onde começa um projeto?</summary><p data-i18n="a3">Por uma conversa sobre a tarefa que mais pesa hoje. Eu mapeio o processo com quem executa e proponho a primeira automação a fazer.</p></details>
+          <details class="reveal"><summary data-i18n="q4">Você também está aberto a vagas?</summary><p data-i18n="a4">Sim. Além de projetos, estou aberto a vagas de automação/RPA, consultoria TOTVS Protheus e TI.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="block alt" id="contato">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="eyebrow mono" data-i18n="ct_eyebrow">08 · Contato</p>
           <h2 class="sec-title" data-i18n="ct_title">Qual é o seu caso?</h2>
         </div>
         <div class="contact">
@@ -676,12 +867,12 @@
     const en = {
       page_title: 'Eduardo Reis | Process Automation (RPA & AI) · TOTVS Protheus',
       brand_role: '· Automation',
-      nav_cases: 'Case studies', nav_process: 'How I work', nav_path: 'Career', nav_stack: 'Tools', nav_contact: 'Get in touch',
+      nav_cases: 'Case studies', nav_calc: 'Calculator', nav_path: 'My story', nav_faq: 'FAQ', nav_contact: 'Get in touch',
       hero_pill: 'Available for projects and roles · Goiânia, Brazil',
       hero_role: 'Process Automation (RPA & AI) and TOTVS Protheus ERP',
-      hero_title: 'Process automation for teams that <em>live inside the ERP.</em>',
-      hero_sub: 'I have <strong>4 years of experience with TOTVS Protheus</strong>, as a senior buyer and as a contract support specialist. I know the rework from the inside, and I build the automation that ends it.',
-      cta_automate: 'I have a process to automate', cta_cases: 'See case studies', copy_email: 'Copy email',
+      hero_title: 'Your team should not be typing <em>what the system already knows.</em>',
+      hero_sub: 'I automate ERP, collections and customer service routines. I have <strong>4 years of experience with TOTVS Protheus</strong>, as a senior buyer and as a contract support specialist, so I know the rework from the inside, and where it hides.',
+      cta_automate: 'I have a process to automate', cta_calc: 'What does manual work cost?', copy_email: 'Copy email',
       flow_label: '// an example of a flow I automate',
       flow_1: 'Invoice (NF-e) received', flow_1s: 'read automatically',
       flow_2: 'Tax validation', flow_2s: 'rules checked',
@@ -692,8 +883,8 @@
       proof2_unit: 'solutions', proof2: 'in real use, not just demos',
       proof3: 'automated customer service on WhatsApp',
       proof4: 'advanced English, technical reading and conversation',
-      cases_eyebrow: '01 · Case studies', cases_title: 'Real problems, solved and in use',
-      cases_lead: 'Each case shows the problem, the decision I made, how I built it and what changed afterwards.',
+      cases_eyebrow: '02 · Case studies', cases_title: 'Real problems, solved and in use',
+      cases_lead: 'Four solutions running today at real companies. See the before and after, and open each case to see how it was built.',
       live: 'In real use',
       l_problem: 'Problem', l_decision: 'Decision', l_execution: 'Execution', l_impact: 'Impact',
       c1_cat: 'Data & ERP',
@@ -725,14 +916,14 @@
       c4_d: 'I combined storefront, scheduling and order tracking into a single system, designed mobile-first, because that is where customers come from.',
       c4_e: 'Web platform and companion app in React (Lovable), JavaScript and Tailwind CSS, with pickup and delivery scheduling and cleaning-status tracking.',
       c4_i: 'Customers schedule and track their orders on their own, and the store has its own storefront to turn visits into orders.',
-      proc_eyebrow: '02 · How I work', proc_title: 'From manual process to automation in use',
+      proc_eyebrow: '04 · How I work', proc_title: 'From manual process to automation in use',
       proc_lead: 'For companies and agencies that need someone who understands the operation before writing code.',
       p1_t: 'Discovery', p1: 'I talk to the people who do the task and map the process as it really is, not as the manual says.',
       p2_t: 'First version', p2: 'I get a working version into the real flow as early as possible, to validate with usage rather than slides.',
       p3_t: 'Delivery', p3: 'Code versioned on GitHub, a documented flow and guidance so the team can use it day to day.',
       p4_t: 'Follow-up', p4: 'I adjust after the automation goes live, because exceptions show up in the daily routine.',
-      path_eyebrow: '03 · Career', path_title: 'From front desk to ERP, from ERP to automation',
-      path_lead: 'Each step explains the next: first I lived the manual process, then I started automating it.',
+      path_eyebrow: '05 · My story', path_title: 'From front desk to ERP, from ERP to automation', path_title: 'From front desk to ERP, from ERP to automation',
+      path_story: 'I started at a front desk, organizing schedules and sorting requests. Then I spent <strong>more than three years inside TOTVS Protheus</strong> as a buyer: posting invoices, checking taxes and building reports. I also supported the system as a contractor. That is where I saw how much time a team loses <em>retyping what the system already has</em>. Today I go the other way: I step into the process, find the rework and automate it.',
       x1_t: 'Automation & IT Consultant · Freelance', x1_d: '2026 – present', x1_o: 'Independent (ERRPA) · Goiânia, Brazil',
       x1_1: 'On-demand process automation with RPA, Python and n8n.',
       x1_2: 'AI agents and chatbots integrated via REST APIs (Botpress and WhatsApp Cloud API).',
@@ -751,22 +942,45 @@
       e1_s: "Bachelor's · in progress", e1_t: 'B.Sc. in Information Systems',
       e2_s: 'Specialization · in progress', e2_t: 'Full Stack Developer Program', e2_d: 'Front-end, back-end, REST APIs and databases',
       e3_s: 'Languages · advanced', e3_t: 'English, YouBecome Idiomas', e3_d: 'Technical documentation and conversation',
-      stack_eyebrow: '04 · Tools', stack_title: 'What I use, grouped by what it solves',
+      stack_eyebrow: '06 · Tools', stack_title: 'What I use, grouped by what it solves',
       s1_t: 'Automating processes', s1_d: 'Taking repetitive tasks off the team.',
       s2_t: 'Data and ERP', s2_d: 'Turning what is in the ERP into information for decisions.',
       s3_t: 'Web and systems', s3_d: 'Websites and apps customers use on their own.',
       s4_t: 'Infrastructure and support', s4_d: 'Keeping daily operations running.',
       t_agents: 'AI agents', t_rest: 'REST APIs', t_excel: 'Advanced Excel', t_support: 'L1/L2 support', t_net: 'Networking', t_hw: 'Hardware',
-      ct_eyebrow: '05 · Contact', ct_title: 'What brings you here?',
+      ct_eyebrow: '08 · Contact', ct_title: 'What brings you here?',
       ct1_t: 'I have a process to automate',
       ct1_d: 'Companies and agencies: tell me about the task that eats up your team\'s hours. I reply on WhatsApp with the next step.',
       ct1_btn: 'Message on WhatsApp',
       ct2_t: 'I have a role to fill',
       ct2_d: 'Recruiters: I am open to automation/RPA, TOTVS Protheus consulting and IT roles. Email or LinkedIn is the fastest way.',
+      // --- new sections ---
+      diag_eyebrow: '01 · Quick check', diag_title: 'Does any of this happen at your company?', diag_lead: 'Tick what is true. Each item is a process that can be automated.', diag_btn: 'I want to automate this',
+      pain1: 'Someone types into the ERP the data from an invoice that already arrived as a PDF or XML.',
+      pain2: 'The monthly report takes days because it means merging spreadsheets by hand.',
+      pain3: 'Collections only happen when someone remembers to send a message.',
+      pain4: 'Customers ask all day what stage their order is in.',
+      pain5: 'Documents arrive by email and someone sorts them one by one.',
+      pain6: 'After 6 p.m., nobody answers the company WhatsApp.',
+      l_before: 'Before', l_after: 'After', read_case: 'Read the full case',
+      c1_before: 'Exporting from Protheus and building the report by hand at every closing.', c1_after: 'Report generated automatically from ERP data.',
+      c2_before: 'Collection reminders sent one by one, and nobody answering after hours.', c2_after: 'Automatic reminders and 24-hour support on WhatsApp.',
+      c3_before: 'Data retyped and documents sorted by hand.', c3_after: 'Document read, classified and routed with no retyping.',
+      c4_before: 'Customers messaging to ask what stage their order is in.', c4_after: 'Customers schedule and track their orders on their own.',
+      calc_eyebrow: '03 · Calculator', calc_title: 'What does the manual task cost?', calc_lead: 'Think of a repetitive task on your team and adjust the numbers. The result is usually a surprise.',
+      calc_hours: 'Hours per week on the task (per person)', calc_people: 'People doing the task', calc_cost: 'Cost of one work hour', calc_year: 'Yearly cost of this task', calc_h_year: 'Hours per year', calc_days: 'Full working days',
+      calc_note: 'Simple estimate: 48 working weeks per year and 8-hour days. Does not include the cost of typing errors.', calc_btn: 'I want to cut this number',
+      faq_eyebrow: '07 · FAQ', faq_title: 'Questions that usually come up',
+      q1: 'Do I need to change my ERP or system?', a1: 'No. The automation works on top of what your team already uses: Protheus, spreadsheets, email or WhatsApp.',
+      q2: 'My company is small. Is it worth it?', a2: 'It is when the task repeats every week. Use the calculator above: if the yearly cost is higher than you expected, that is a good start for a conversation.',
+      q3: 'How does a project start?', a3: 'With a conversation about the task that weighs the most today. I map the process with the people who do it and propose the first automation to build.',
+      q4: 'Are you also open to job offers?', a4: 'Yes. Besides projects, I am open to automation/RPA, TOTVS Protheus consulting and IT roles.',
+      diag_none: 'Tick the items above to see the result.', diag_one: '<b>1</b> process that can be automated. Want me to look at it?', diag_many: '<b>{n}</b> processes that can be automated. Want me to look at the first one?', diag_wa: 'Hi Eduardo! I took the quick check on your portfolio. These happen at my company:',
       toast_ok: 'Email copied: ' + EMAIL, toast_err: 'Could not copy. Email: ' + EMAIL,
       wa_msg: 'Hi Eduardo! I saw your portfolio and would like to talk.'
     };
     const ptExtra = {
+      diag_none: 'Marque os itens acima para ver o resultado.', diag_one: '<b>1</b> processo que dá para automatizar. Quer que eu olhe?', diag_many: '<b>{n}</b> processos que dá para automatizar. Quer que eu olhe o primeiro?', diag_wa: 'Olá Eduardo! Fiz o diagnóstico do seu portfólio. Isso acontece na minha empresa:',
       toast_ok: 'E-mail copiado: ' + EMAIL, toast_err: 'Não foi possível copiar. E-mail: ' + EMAIL,
       wa_msg: 'Olá Eduardo! Vi seu portfólio e gostaria de conversar.'
     };
@@ -792,7 +1006,40 @@
       document.getElementById('lang-pt').className = next === 'pt' ? 'on' : 'off';
       document.getElementById('lang-en').className = next === 'en' ? 'on' : 'off';
       try { localStorage.setItem('portfolio_lang', next); } catch (e) {}
+      if (typeof updateDiag === 'function') updateDiag();
     }
+    // Diagnóstico
+    function updateDiag() {
+      const dict = lang === 'en' ? en : pt;
+      const boxes = [...document.querySelectorAll('.pain input')];
+      boxes.forEach(b => b.closest('.pain').classList.toggle('on', b.checked));
+      const sel = boxes.filter(b => b.checked);
+      const n = sel.length;
+      const res = document.getElementById('diag-result');
+      res.classList.toggle('has', n > 0);
+      document.getElementById('diag-text').innerHTML = n === 0 ? dict.diag_none : (n === 1 ? dict.diag_one : dict.diag_many.replace('{n}', n));
+      const list = sel.map(b => '- ' + dict['pain' + b.dataset.pain]).join('\n');
+      document.getElementById('diag-btn').href = WA + encodeURIComponent(dict.diag_wa + '\n' + list);
+    }
+    document.querySelectorAll('.pain input').forEach(b => b.addEventListener('change', updateDiag));
+
+    // Calculadora
+    const fmt = n => Math.round(n).toLocaleString('pt-BR');
+    function updateCalc() {
+      const h = +document.getElementById('c-hours').value;
+      const p = +document.getElementById('c-people').value;
+      const c = +document.getElementById('c-cost').value;
+      const hours = h * p * 48;
+      document.getElementById('o-hours').textContent = h + ' h';
+      document.getElementById('o-people').textContent = p;
+      document.getElementById('o-cost').textContent = 'R$ ' + c;
+      document.getElementById('r-money').textContent = 'R$ ' + fmt(hours * c);
+      document.getElementById('r-hours').textContent = fmt(hours) + ' h';
+      document.getElementById('r-days').textContent = fmt(hours / 8);
+    }
+    ['c-hours', 'c-people', 'c-cost'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    updateCalc();
+
     function toggleLanguage() { applyLanguage(lang === 'pt' ? 'en' : 'pt'); }
 
     let toastTimer;
