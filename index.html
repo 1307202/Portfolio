@@ -367,6 +367,24 @@
     details.more[open] summary::after { content: "−"; }
     details.more .story { margin-top: 10px; }
 
+    /* Time de agentes */
+    .case.featured { border-color: var(--accent-line); background: linear-gradient(165deg, rgba(233,176,79,.07), var(--card) 45%); }
+    .agents-label { margin-top: 22px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+    .agents { margin-top: 10px; display: grid; gap: 12px; }
+    @media (min-width: 860px) { .agents { grid-template-columns: repeat(3, 1fr); } }
+    .agent { position: relative; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+    .agent::after { content: ""; position: absolute; right: -30px; top: -30px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, var(--glow, rgba(233,176,79,.25)), transparent 70%); }
+    .agent-head { display: flex; align-items: center; gap: 12px; }
+    .agent-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none; border: 1px solid var(--bd, var(--accent-line)); color: var(--c, var(--accent)); background: var(--bg-ic, var(--accent-soft)); }
+    .agent-ic svg { width: 19px; height: 19px; }
+    .agent b { display: block; font-weight: 600; font-size: 15.5px; }
+    .agent .st { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ok); }
+    .agent .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); animation: pulse 2.4s infinite; }
+    .agent p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+    .agent.fin { --c: var(--accent); }
+    .agent.mkt { --c: #C9A3FF; --bd: rgba(201,163,255,.35); --bg-ic: rgba(201,163,255,.12); --glow: rgba(201,163,255,.22); }
+    .agent.ctt { --c: var(--ok); --bd: rgba(124,201,168,.35); --bg-ic: var(--ok-soft); --glow: rgba(124,201,168,.22); }
+
     /* História */
     .story-text { max-width: 760px; font-size: clamp(17px, 2.1vw, 19.5px); line-height: 1.7; color: #C9D0DA; margin-bottom: 40px; }
     .story-text strong { color: var(--text); font-weight: 600; }
@@ -560,14 +578,46 @@
         <div class="sec-head reveal">
           <p class="eyebrow mono" data-i18n="cases_eyebrow">02 · Cases</p>
           <h2 class="sec-title" data-i18n="cases_title">Problemas reais, resolvidos e em uso</h2>
-          <p class="sec-lead" data-i18n="cases_lead">Quatro soluções funcionando hoje em empresas de verdade. Veja o antes e o depois, e abra o case para ver como foi feito.</p>
+          <p class="sec-lead" data-i18n="cases_lead">Soluções funcionando hoje em empresas de verdade. Veja o antes e o depois, e abra o case para ver como foi feito.</p>
         </div>
 
         <div class="cases">
+          <!-- Case Reis Shoes (destaque) -->
+          <article class="case featured reveal">
+            <div class="case-top">
+              <span class="case-num mono">01</span>
+              <span class="chip" data-i18n="c4_cat">Web + Agentes de IA</span>
+              <span class="chip live" data-i18n="live">Em uso real</span>
+            </div>
+            <h3 data-i18n="c4_title">Reis Shoes: uma loja com três agentes de IA na equipe</h3>
+            <p class="case-ctx" data-i18n="c4_ctx">Lavanderia e restauração premium de tênis · Goiânia</p>
+            <p class="agents-label mono" data-i18n="agents_label">O time que não dorme</p>
+            <div class="agents">
+              <div class="agent fin"><div class="agent-head"><span class="agent-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b data-i18n="ag1_t">Agente Financeiro</b><span class="st mono" data-i18n="ag_on">ativo</span></div></div><p data-i18n="ag1_d">Cuida dos números: acompanha entradas e pagamentos e avisa quando algo sai do previsto.</p></div>
+              <div class="agent mkt"><div class="agent-head"><span class="agent-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><div><b data-i18n="ag2_t">Agente de Marketing</b><span class="st mono" data-i18n="ag_on">ativo</span></div></div><p data-i18n="ag2_d">Ajuda a criar e organizar o conteúdo e as campanhas, para a marca não sumir das redes.</p></div>
+              <div class="agent ctt"><div class="agent-head"><span class="agent-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><b data-i18n="ag3_t">Agente de Contato</b><span class="st mono" data-i18n="ag_on">ativo</span></div></div><p data-i18n="ag3_d">Atende o cliente, tira dúvidas, agenda coleta e informa em que etapa está o tênis.</p></div>
+            </div>
+            <div class="ba">
+              <div><small data-i18n="l_before">Antes</small><p data-i18n="c4_before">O dono fazendo tudo: atender, divulgar e controlar o caixa.</p></div>
+              <span class="arrow" aria-hidden="true">→</span>
+              <div class="after"><small data-i18n="l_after">Depois</small><p data-i18n="c4_after">Plataforma própria e três agentes de IA dividindo a operação.</p></div>
+            </div>
+            <details class="more">
+              <summary data-i18n="read_case">Ler o case completo</summary>
+              <dl class="story">
+              <div><dt data-i18n="l_problem">Problema</dt><dd data-i18n="c4_p">Uma loja pequena precisa vender online, atender, divulgar e controlar o dinheiro ao mesmo tempo. Quando tudo depende de uma pessoa, alguma dessas frentes sempre fica para depois.</dd></div>
+              <div><dt data-i18n="c4_dt">Decisão</dt><dd data-i18n="c4_d">Em vez de um único robô que faz tudo mal, dividi a operação em três agentes especialistas, cada um com uma função clara, como numa equipe de verdade.</dd></div>
+              <div><dt data-i18n="l_execution">Execução</dt><dd data-i18n="c4_e">Plataforma web e app complementar em React (Lovable), JavaScript e Tailwind CSS, com vitrine, agendamento de coleta e entrega e acompanhamento do status. Por cima dela, os agentes Financeiro, de Marketing e de Contato.</dd></div>
+              <div class="impact"><dt data-i18n="l_impact">Impacto</dt><dd data-i18n="c4_i">O cliente é atendido e acompanha o pedido sozinho, a marca segue ativa nas redes e o financeiro fica sob controle, sem o dono precisar estar em tudo.</dd></div>
+            </dl>
+            </details>
+            <div class="tags"><span class="tag" data-i18n="t_agents">Agentes de IA</span><span class="tag">React / Lovable</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span></div>
+          </article>
+
           <!-- Case 1 -->
           <article class="case reveal">
             <div class="case-top">
-              <span class="case-num mono">01</span>
+              <span class="case-num mono">02</span>
               <span class="chip" data-i18n="c1_cat">Dados & ERP</span>
               <span class="chip live" data-i18n="live">Em uso real</span>
             </div>
@@ -593,7 +643,7 @@
           <!-- Case 2 -->
           <article class="case reveal">
             <div class="case-top">
-              <span class="case-num mono">02</span>
+              <span class="case-num mono">03</span>
               <span class="chip" data-i18n="c2_cat">Automação & IA</span>
               <span class="chip live" data-i18n="live">Em uso real</span>
             </div>
@@ -619,7 +669,7 @@
           <!-- Case 3 -->
           <article class="case reveal">
             <div class="case-top">
-              <span class="case-num mono">03</span>
+              <span class="case-num mono">04</span>
               <span class="chip" data-i18n="c3_cat">Automação & IA</span>
               <span class="chip live" data-i18n="live">Em uso real</span>
             </div>
@@ -642,31 +692,6 @@
             <div class="tags"><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">RPA</span><span class="tag" data-i18n="t_llm">LLMs & APIs REST</span></div>
           </article>
 
-          <!-- Case 4 -->
-          <article class="case reveal">
-            <div class="case-top">
-              <span class="case-num mono">04</span>
-              <span class="chip" data-i18n="c4_cat">Web</span>
-              <span class="chip live" data-i18n="live">Em uso real</span>
-            </div>
-            <h3 data-i18n="c4_title">Reis Shoes: vitrine, agendamento e acompanhamento em um só lugar</h3>
-            <p class="case-ctx" data-i18n="c4_ctx">Lavanderia e restauração premium de tênis · Goiânia</p>
-            <div class="ba">
-              <div><small data-i18n="l_before">Antes</small><p data-i18n="c4_before">Cliente perguntando por mensagem em que etapa está o pedido.</p></div>
-              <span class="arrow" aria-hidden="true">→</span>
-              <div class="after"><small data-i18n="l_after">Depois</small><p data-i18n="c4_after">Cliente agenda e acompanha o pedido sozinho.</p></div>
-            </div>
-            <details class="more">
-              <summary data-i18n="read_case">Ler o case completo</summary>
-              <dl class="story">
-              <div><dt data-i18n="l_problem">Problema</dt><dd data-i18n="c4_p">A empresa precisava vender online, organizar coletas e entregas e parar de responder sempre a mesma pergunta do cliente: em que etapa está o meu tênis?</dd></div>
-              <div><dt data-i18n="l_decision">Decisão</dt><dd data-i18n="c4_d">Juntei vitrine, agendamento e acompanhamento do pedido num só sistema, pensado primeiro para o celular, que é por onde o cliente chega.</dd></div>
-              <div><dt data-i18n="l_execution">Execução</dt><dd data-i18n="c4_e">Plataforma web e app complementar em React (Lovable), JavaScript e Tailwind CSS, com agendamento de coleta e entrega e acompanhamento do status da higienização.</dd></div>
-              <div class="impact"><dt data-i18n="l_impact">Impacto</dt><dd data-i18n="c4_i">O cliente agenda e acompanha o pedido sozinho, e a loja tem uma vitrine própria para transformar visitas em pedidos.</dd></div>
-            </dl>
-            </details>
-            <div class="tags"><span class="tag">React / Lovable</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">UX/UI</span></div>
-          </article>
         </div>
       </div>
     </section>
@@ -884,7 +909,7 @@
       proof3: 'automated customer service on WhatsApp',
       proof4: 'advanced English, technical reading and conversation',
       cases_eyebrow: '02 · Case studies', cases_title: 'Real problems, solved and in use',
-      cases_lead: 'Four solutions running today at real companies. See the before and after, and open each case to see how it was built.',
+      cases_lead: 'Solutions running today at real companies. See the before and after, and open each case to see how it was built.',
       live: 'In real use',
       l_problem: 'Problem', l_decision: 'Decision', l_execution: 'Execution', l_impact: 'Impact',
       c1_cat: 'Data & ERP',
@@ -909,13 +934,18 @@
       c3_e: 'A pipeline connecting Python scripts, webhooks, n8n and AI models through REST APIs. A document comes in, is read and classified, and the data goes where it needs to without retyping.',
       c3_i: 'Manual typing in these steps was eliminated and document triage became faster, freeing the team for work that needs judgment.',
       t_llm: 'LLMs & REST APIs',
-      c4_cat: 'Web',
-      c4_title: 'Reis Shoes: storefront, scheduling and tracking in one place',
+      c4_cat: 'Web + AI agents',
+      c4_title: 'Reis Shoes: a store with three AI agents on the team',
       c4_ctx: 'Premium sneaker cleaning and restoration · Goiânia',
-      c4_p: 'The business needed to sell online, organize pickups and deliveries, and stop answering the same customer question: what stage is my sneaker in?',
-      c4_d: 'I combined storefront, scheduling and order tracking into a single system, designed mobile-first, because that is where customers come from.',
-      c4_e: 'Web platform and companion app in React (Lovable), JavaScript and Tailwind CSS, with pickup and delivery scheduling and cleaning-status tracking.',
-      c4_i: 'Customers schedule and track their orders on their own, and the store has its own storefront to turn visits into orders.',
+      agents_label: 'The team that never sleeps', ag_on: 'active',
+      ag1_t: 'Finance Agent', ag1_d: 'Watches the numbers: tracks income and payments and flags anything off plan.',
+      ag2_t: 'Marketing Agent', ag2_d: 'Helps create and organize content and campaigns, so the brand stays visible online.',
+      ag3_t: 'Contact Agent', ag3_d: 'Serves customers, answers questions, schedules pickups and tells them what stage their sneakers are in.',
+      c4_p: 'A small store has to sell online, serve customers, promote itself and control cash at the same time. When it all depends on one person, something always gets left behind.',
+      c4_dt: 'Decision',
+      c4_d: 'Instead of one bot doing everything poorly, I split the operation into three specialist agents, each with a clear role, like a real team.',
+      c4_e: 'Web platform and companion app in React (Lovable), JavaScript and Tailwind CSS, with storefront, pickup and delivery scheduling and status tracking. On top of it, the Finance, Marketing and Contact agents.',
+      c4_i: 'Customers get served and track their orders on their own, the brand stays active online and finances stay under control, without the owner having to be everywhere.',
       proc_eyebrow: '04 · How I work', proc_title: 'From manual process to automation in use',
       proc_lead: 'For companies and agencies that need someone who understands the operation before writing code.',
       p1_t: 'Discovery', p1: 'I talk to the people who do the task and map the process as it really is, not as the manual says.',
@@ -966,7 +996,7 @@
       c1_before: 'Exporting from Protheus and building the report by hand at every closing.', c1_after: 'Report generated automatically from ERP data.',
       c2_before: 'Collection reminders sent one by one, and nobody answering after hours.', c2_after: 'Automatic reminders and 24-hour support on WhatsApp.',
       c3_before: 'Data retyped and documents sorted by hand.', c3_after: 'Document read, classified and routed with no retyping.',
-      c4_before: 'Customers messaging to ask what stage their order is in.', c4_after: 'Customers schedule and track their orders on their own.',
+      c4_before: 'The owner doing everything: serving customers, promoting and managing cash.', c4_after: 'Own platform and three AI agents sharing the operation.',
       calc_eyebrow: '03 · Calculator', calc_title: 'What does the manual task cost?', calc_lead: 'Think of a repetitive task on your team and adjust the numbers. The result is usually a surprise.',
       calc_hours: 'Hours per week on the task (per person)', calc_people: 'People doing the task', calc_cost: 'Cost of one work hour', calc_year: 'Yearly cost of this task', calc_h_year: 'Hours per year', calc_days: 'Full working days',
       calc_note: 'Simple estimate: 48 working weeks per year and 8-hour days. Does not include the cost of typing errors.', calc_btn: 'I want to cut this number',
