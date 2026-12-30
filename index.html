@@ -535,6 +535,38 @@
       background: radial-gradient(ellipse at center, rgba(244,248,247,.92) 35%, rgba(244,248,247,0) 75%);
     }
     .pill, .dot { }
+    /* Janela de detalhes do case */
+    #case-modal { border: 0; padding: 0; background: transparent; max-width: min(820px, calc(100vw - 24px)); width: 100%; margin: auto; color: var(--text); }
+    #case-modal::backdrop { background: rgba(10, 30, 20, .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    #case-modal[open] .cm-box { animation: cm-in .35s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes cm-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+    .cm-box { position: relative; background: #FFFFFF; border: 1px solid var(--line); border-radius: 24px; padding: 32px 26px 28px; max-height: 88vh; overflow-y: auto; box-shadow: 0 30px 80px -30px rgba(10,40,25,.35); }
+    @media (min-width: 700px) { .cm-box { padding: 44px 44px 36px; } }
+    .cm-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+    .cm-close svg { width: 18px; height: 18px; }
+    .cm-close:hover { border-color: var(--accent); color: var(--accent); }
+    .cm-kicker { font-size: 12px; letter-spacing: .2em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; }
+    #cm-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; padding-right: 40px; }
+    .cm-ctx { color: var(--muted); margin: 8px 0 22px; }
+    #cm-body .story { margin-top: 0; }
+    .cm-cta { margin-top: 26px; }
+    body.modal-open { overflow: hidden; }
+    /* Rodapé */
+    .site-footer { border-top: 1px solid var(--line); background: rgba(233,241,238,.75); padding: 56px 0 28px; text-align: left; }
+    .foot-grid { display: grid; gap: 36px; }
+    @media (min-width: 820px) { .foot-grid { grid-template-columns: 1.6fr 1fr 1fr; } }
+    .foot-brand p { color: var(--muted); margin: 14px 0 18px; max-width: 380px; font-size: 15.5px; }
+    .foot-social { display: flex; gap: 10px; }
+    .foot-social a { width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text); background: rgba(255,255,255,.6); transition: all .3s ease; }
+    .foot-social a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .foot-social svg { width: 18px; height: 18px; }
+    .foot-col { display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; }
+    .foot-col h4 { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin-bottom: 4px; }
+    .foot-col a, .foot-col button { color: var(--body); background: none; border: 0; font: inherit; text-align: left; cursor: pointer; padding: 0; width: fit-content; transition: color .2s ease; }
+    .foot-col a:hover, .foot-col button:hover { color: var(--accent); }
+    .foot-col span { color: var(--muted); }
+    .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+    .foot-bottom a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -950,8 +982,49 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 Eduardo Henrique Ferreira dos Reis · Goiânia, GO</div>
+  <dialog id="case-modal" aria-labelledby="cm-title">
+    <div class="cm-box">
+      <button type="button" class="cm-close" aria-label="Fechar" onclick="closeCase()">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="cm-kicker mono" id="cm-kicker"></p>
+      <h3 id="cm-title"></h3>
+      <p class="cm-ctx" id="cm-ctx"></p>
+      <div id="cm-body"></div>
+      <a class="btn btn-primary wa-link cm-cta" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="cm_cta">Quero algo parecido</span></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a href="#inicio" class="logo">eduardo<span>reis</span></a>
+        <p data-i18n="f_tag">Automação de processos, sistemas e sites para quem quer parar de redigitar e começar a crescer.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com/in/eduardo-reis-aa2813264/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.34 18.34V10H5.67v8.34h2.67M7 8.86a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1m11.34 9.48v-4.57c0-2.25-.49-3.98-3.12-3.98-1.27 0-2.12.7-2.47 1.36h-.04V10h-2.56v8.34h2.67v-4.13c0-1.09.21-2.14 1.55-2.14 1.33 0 1.35 1.24 1.35 2.21v4.06h2.62Z"/></svg></a>
+          <a href="https://github.com/1307202" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.18 6.84 9.5.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2Z"/></svg></a>
+          <a class="wa-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+        </div>
+      </div>
+      <nav class="foot-col" aria-label="Rodapé">
+        <h4 data-i18n="f_nav">Navegação</h4>
+        <a href="#trajetoria" data-i18n="f_l1">Trajetória</a>
+        <a href="#cases" data-i18n="f_l2">Cases</a>
+        <a href="#diagnostico" data-i18n="f_l3">Diagnóstico</a>
+        <a href="#calculadora" data-i18n="f_l4">Calculadora</a>
+        <a href="#faq" data-i18n="f_l5">Dúvidas</a>
+      </nav>
+      <div class="foot-col">
+        <h4 data-i18n="f_contact">Contato</h4>
+        <a class="wa-link" href="#" target="_blank" rel="noopener noreferrer">(62) 99622-3286</a>
+        <button type="button" onclick="copyEmail()">eduardohfr96@gmail.com</button>
+        <span data-i18n="f_city">Goiânia, GO · atendimento presencial e remoto</span>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 Eduardo Henrique Ferreira dos Reis</span>
+      <a href="#inicio" data-i18n="f_top">Voltar ao topo ↑</a>
+    </div>
   </footer>
 
   <script>
@@ -961,6 +1034,7 @@
     const en = {
       page_title: 'Eduardo Reis | Process Automation (RPA & AI) · TOTVS Protheus',
       brand_role: '· Automation',
+      cm_cta: 'I want something like this', f_tag: 'Process automation, systems and websites for teams that want to stop retyping and start growing.', f_nav: 'Navigation', f_l1: 'Career', f_l2: 'Case studies', f_l3: 'Diagnosis', f_l4: 'Calculator', f_l5: 'FAQ', f_contact: 'Contact', f_city: 'Goiânia, Brazil · on-site and remote', f_top: 'Back to top ↑', cm_read: 'Read the full case',
       nav_cases: 'Case studies', nav_calc: 'Calculator', nav_path: 'My story', nav_faq: 'FAQ', nav_contact: 'Get in touch',
       hero_pill: 'Available for projects and roles · Goiânia, Brazil',
       hero_role: 'Process Automation (RPA & AI) and TOTVS Protheus ERP',
@@ -1206,6 +1280,26 @@
       if (reduce) { drops.forEach(d => d.y = Math.random() * h); frame(1e9); return; }
       requestAnimationFrame(frame);
     })();
+
+    // Janela de detalhes dos cases
+    const cm = document.getElementById('case-modal');
+    function openCase(art) {
+      const num = art.querySelector('.case-num')?.textContent || '';
+      const tag = art.querySelector('.case-top .chip')?.textContent || '';
+      document.getElementById('cm-kicker').textContent = 'Case ' + num + (tag ? ' · ' + tag : '');
+      document.getElementById('cm-title').textContent = art.querySelector('h3')?.textContent || '';
+      document.getElementById('cm-ctx').textContent = art.querySelector('.case-ctx')?.textContent || '';
+      const body = document.getElementById('cm-body'); body.innerHTML = '';
+      const st = art.querySelector('details.more .story'); if (st) body.appendChild(st.cloneNode(true));
+      body.querySelectorAll('[data-i18n]').forEach(el => el.removeAttribute('data-i18n'));
+      if (typeof cm.showModal === 'function') { cm.showModal(); document.body.classList.add('modal-open'); }
+    }
+    function closeCase() { cm.close(); }
+    cm.addEventListener('close', () => document.body.classList.remove('modal-open'));
+    cm.addEventListener('click', e => { if (e.target === cm) cm.close(); });
+    document.querySelectorAll('details.more > summary').forEach(sm => {
+      sm.addEventListener('click', e => { if (typeof cm.showModal !== 'function') return; e.preventDefault(); openCase(sm.closest('article')); });
+    });
 
     // Header transparente até rolar
     const hdr = document.querySelector('header');
