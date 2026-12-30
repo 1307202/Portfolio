@@ -527,12 +527,16 @@
     footer { border-top-color: var(--line); color: var(--faint); }
     #toast { background: #FFFFFF; color: var(--text); border-color: var(--accent-line); }
     @media (prefers-reduced-motion: reduce) { .ambient::before, .ambient::after, .scroll-ind { animation: none; } }
+    /* Logo próprio */
+    .brand2 { display: inline-flex; align-items: center; gap: 10px; }
+    .brand2 .mark { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; color: #00F064; background: #0E1411; border-radius: 10px; padding: 7px 9px; letter-spacing: -.02em; box-shadow: 0 0 0 1px rgba(0,240,100,.25), 0 6px 18px -8px rgba(0,200,90,.6); text-shadow: 0 0 8px rgba(0,255,102,.6); }
+    .brand2 .bname { font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -.01em; color: var(--text); }
     /* Chuva de código ao fundo */
-    #code-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .8; }
+    #code-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 1; }
     .sec-head, .story-text, .hero-center, .faq-intro { position: relative; }
     .sec-head::before, .story-text::before {
       content: ""; position: absolute; inset: -24px min(-40px, -2vw); inset-inline: -12px; z-index: -1; pointer-events: none;
-      background: radial-gradient(ellipse at center, rgba(244,248,247,.92) 35%, rgba(244,248,247,0) 75%);
+      background: radial-gradient(ellipse at center, rgba(244,248,247,.97) 55%, rgba(244,248,247,0) 85%);
     }
     .pill, .dot { }
     /* Janela de detalhes do case */
@@ -578,7 +582,7 @@
   <!-- Header -->
   <header>
     <div class="wrap nav">
-      <a href="#inicio" class="logo" aria-label="Eduardo Reis">eduardo<span>reis</span></a>
+      <a href="#inicio" class="brand2" aria-label="Eduardo Reis"><span class="mark">&lt;ER/&gt;</span><span class="bname">Eduardo Reis</span></a>
 
       <nav class="nav-links" aria-label="Principal">
         <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
@@ -998,7 +1002,7 @@
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a href="#inicio" class="logo">eduardo<span>reis</span></a>
+        <a href="#inicio" class="brand2"><span class="mark">&lt;ER/&gt;</span><span class="bname">Eduardo Reis</span></a>
         <p data-i18n="f_tag">Automação de processos, sistemas e sites para quem quer parar de redigitar e começar a crescer.</p>
         <div class="foot-social">
           <a href="https://www.linkedin.com/in/eduardo-reis-aa2813264/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.34 18.34V10H5.67v8.34h2.67M7 8.86a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1m11.34 9.48v-4.57c0-2.25-.49-3.98-3.12-3.98-1.27 0-2.12.7-2.47 1.36h-.04V10h-2.56v8.34h2.67v-4.13c0-1.09.21-2.14 1.55-2.14 1.33 0 1.35 1.24 1.35 2.21v4.06h2.62Z"/></svg></a>
@@ -1267,8 +1271,9 @@
           const d = drops[i], x = i * size * 1.15;
           for (let k = 0; k < d.trail; k++) {
             const y = d.y - k * size; if (y < -size || y > h + size) continue;
-            const a = k === 0 ? .75 : .45 * (1 - k / d.trail);
-            ctx.fillStyle = k === 0 ? 'rgba(8,110,60,' + a + ')' : 'rgba(22,150,85,' + a + ')';
+            const a = k === 0 ? 1 : .85 * (1 - k / d.trail) + .08;
+            if (k === 0) { ctx.shadowColor = 'rgba(0,255,102,.9)'; ctx.shadowBlur = 12; ctx.fillStyle = 'rgba(0,240,100,1)'; }
+            else { ctx.shadowBlur = k < 3 ? 6 : 0; ctx.shadowColor = 'rgba(0,255,102,.6)'; ctx.fillStyle = 'rgba(0,214,90,' + a + ')'; }
             ctx.fillText(pick(), x, y);
           }
           d.y += d.v * size * .45;
