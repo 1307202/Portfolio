@@ -5,28 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eduardo Reis | Automação de Processos (RPA & IA) · TOTVS Protheus</title>
   <meta name="description" content="Eduardo Reis — automação de processos (RPA & IA) para rotinas administrativas e ERP TOTVS Protheus. Goiânia, GO." />
-  <meta name="theme-color" content="#0E1116" />
+  <meta name="theme-color" content="#080808" />
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0E1116;
-      --surface: #131720;
-      --card: #171C26;
-      --card-hi: #1C2230;
-      --line: #252C3A;
-      --line-hi: #343D50;
-      --text: #E8EBF0;
-      --muted: #9AA4B2;
-      --faint: #6B7585;
-      --accent: #E9B04F;
-      --accent-soft: rgba(233, 176, 79, 0.12);
-      --accent-line: rgba(233, 176, 79, 0.35);
-      --accent-ink: #1B1407;
-      --ok: #7CC9A8;
-      --ok-soft: rgba(124, 201, 168, 0.12);
+      --bg: #080808;
+      --surface: #0F0F0F;
+      --card: rgba(15, 15, 15, 0.55);
+      --card-hi: #141414;
+      --line: #262626;
+      --line-hi: #333333;
+      --text: #FAFAFA;
+      --muted: #A6A6A6;
+      --faint: #737373;
+      --accent: #97B9A3;
+      --accent-soft: rgba(151, 185, 163, 0.10);
+      --accent-line: rgba(151, 185, 163, 0.28);
+      --accent-ink: #032212;
+      --ok: #97B9A3;
+      --ok-soft: rgba(151, 185, 163, 0.10);
+      --light: #E6E6E6;
+      --brand-green: #021209;
+      --grad: linear-gradient(115deg, #FAFAFA 5%, #A6A6A6 100%);
       --radius: 18px;
       --maxw: 1120px;
       --gutter: 16px;
@@ -36,7 +39,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Outfit', system-ui, sans-serif;
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -45,7 +48,7 @@
     ::selection { background: var(--accent); color: var(--accent-ink); }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-    h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; line-height: 1.15; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; line-height: 1.15; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
     @media (min-width: 640px) { :root { --gutter: 24px; } }
@@ -63,7 +66,7 @@
     .brand-mark {
       width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
       background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent);
-      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px;
+      font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 15px;
     }
     .brand-name { font-size: 15px; }
     .brand-name span { color: var(--muted); font-weight: 400; display: none; }
@@ -200,7 +203,7 @@
     .proof-grid { display: grid; grid-template-columns: 1fr 1fr; }
     .proof-item { padding: 22px 8px 22px 0; }
     .proof-item:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .proof-item b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+    .proof-item b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
     .proof-item b span { color: var(--accent); }
     .proof-item small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.45; }
     @media (min-width: 860px) {
@@ -325,7 +328,7 @@
     .diag-result.has { border-style: solid; border-color: var(--accent-line); background: var(--accent-soft); }
     .diag-result p { font-size: 16px; color: var(--muted); }
     .diag-result.has p { color: var(--text); }
-    .diag-result b { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
+    .diag-result b { color: var(--accent); font-family: 'Playfair Display', Georgia, serif; font-size: 22px; }
     .diag-result .btn { display: none; }
     .diag-result.has .btn { display: inline-flex; }
 
@@ -339,11 +342,11 @@
     .field input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--accent); height: 24px; }
     .calc-out { display: flex; flex-direction: column; gap: 18px; border-color: var(--accent-line); background: linear-gradient(160deg, rgba(233,176,79,.09), var(--card) 65%); }
     .calc-big small { display: block; font-size: 13px; color: var(--muted); }
-    .calc-big b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 6vw, 46px); font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; margin-top: 4px; }
+    .calc-big b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(34px, 6vw, 46px); font-weight: 700; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; margin-top: 4px; }
     .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .calc-row div { padding: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
     .calc-row small { display: block; font-size: 12.5px; color: var(--muted); }
-    .calc-row b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin-top: 2px; }
+    .calc-row b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; margin-top: 2px; }
     .calc-note { font-size: 12.5px; color: var(--faint); }
 
     /* Antes / depois nos cases */
@@ -421,19 +424,119 @@
       .step-ic { animation: none; color: var(--ok); border-color: rgba(124,201,168,.3); }
       .js .reveal { opacity: 1; transform: none; transition: none; }
     }
+
+    /* ===================== Estilo editorial monocromático ===================== */
+    body { background: var(--bg); isolation: isolate; font-weight: 400; }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: .055; mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .ambient::before, .ambient::after { content: ""; position: absolute; width: 68vw; height: 68vw; border-radius: 50%; filter: blur(72px); will-change: transform; }
+    .ambient::before { top: -28%; left: -22%; background: radial-gradient(circle, rgba(151,185,163,.09) 0%, rgba(4,40,20,.10) 42%, transparent 72%); animation: drift 26s ease-in-out infinite alternate; }
+    .ambient::after { right: -24%; bottom: -34%; background: radial-gradient(circle, rgba(4,48,24,.32) 0%, rgba(151,185,163,.05) 46%, transparent 74%); animation: drift2 32s ease-in-out infinite alternate; }
+    @keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(7vw,4vh,0) scale(1.08); } 100% { transform: translate3d(3vw,9vh,0) scale(.96); } }
+    @keyframes drift2 { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6vw,-5vh,0) scale(1.06); } 100% { transform: translate3d(-2vw,-10vh,0) scale(.94); } }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    h3 { font-family: 'Outfit', system-ui, sans-serif; letter-spacing: -0.01em; }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Header */
+    header { position: fixed; left: 0; right: 0; background: transparent; border-bottom: 1px solid transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background .3s ease, border-color .3s ease; }
+    header.scrolled { background: rgba(8,8,8,.8); border-bottom-color: var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav { height: 72px; }
+    .logo { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; color: var(--text); }
+    .logo span { color: rgba(166,166,166,.6); }
+    .nav-links { gap: 28px; font-size: 15.5px; color: var(--text); }
+    .nav-links a { position: relative; transition: color .3s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--light); transition: width .3s ease; }
+    .nav-links a:hover { color: var(--light); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { background: transparent; color: var(--light); border: 1px solid var(--light); border-radius: 8px; font-weight: 500; transition: all .3s ease; }
+    .nav-cta:hover { filter: none; background: var(--accent-soft); border-color: var(--accent); }
+    .lang-btn, .menu-btn { background: transparent; border-color: var(--line); }
+    .lang-btn .on { color: var(--text); }
+    #mobile-menu { background: rgba(8,8,8,.96); }
+
+    /* Buttons: pills */
+    .btn { border-radius: 999px; min-height: 56px; padding: 0 30px; font-size: 17px; font-weight: 500; transition: all .3s ease; }
+    .btn-primary { background: var(--light); color: #171717; box-shadow: none; }
+    .btn-primary:hover { filter: none; background: #FFFFFF; }
+    .btn-ghost { background: transparent; border: 1px solid var(--light); color: var(--light); }
+    .btn-ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    /* Hero */
+    .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 0 110px; }
+    .hero::before { inset: 0; height: auto; background: linear-gradient(135deg, rgba(3,34,18,.45) 0%, rgba(8,8,8,.35) 50%, rgba(8,8,8,.7) 100%); }
+    .hero::after { display: none; }
+    .hero-center { position: relative; z-index: 1; max-width: 960px; }
+    .hero-h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(38px, 7vw, 64px); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 24px; }
+    .hero-h1 .sep { color: rgba(151,185,163,.4); margin: 0 .25em; font-weight: 400; }
+    .hero-lead { font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); max-width: 760px; margin: 0 auto 36px; line-height: 1.55; }
+    .hero-lead .grad { font-weight: 600; }
+    .hero .hero-ctas { justify-content: center; margin-top: 0; margin-bottom: 44px; gap: 16px; }
+    .badge { display: inline-block; padding: 12px 24px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15,15,15,.5); font-size: 18px; color: var(--muted); }
+    .badge b { font-weight: 700; }
+    .hero .hero-links { justify-content: center; margin-top: 28px; }
+    .scroll-ind { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 8px; border-radius: 999px; border: 1px solid rgba(230,230,230,.3); color: var(--light); display: grid; place-items: center; animation: floaty 3s ease-in-out infinite; transition: border-color .3s ease; z-index: 1; }
+    .scroll-ind:hover { border-color: var(--light); }
+    .scroll-ind svg { width: 24px; height: 24px; }
+    @keyframes floaty { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
+    .hero-center { width: 100%; }
+    @media (max-width: 560px) {
+      .hero .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-h1 { font-size: clamp(36px, 11vw, 46px); }
+      .hero-h1 .sep { display: none; }
+      .hero-h1 .grad { display: block; }
+      .hero-lead { font-size: 19px; }
+      .badge { font-size: 16px; }
+    }
+
+    /* Sections */
+    section.block { padding: 80px 0; }
+    @media (min-width: 980px) { section.block { padding: 112px 0; } }
+    .alt { background: linear-gradient(135deg, rgba(8,8,8,.7), rgba(15,15,15,.64)); border: 0; }
+    .sec-head { text-align: center; margin-bottom: 64px; }
+    .sec-lead { margin-left: auto; margin-right: auto; font-size: 19px; color: var(--muted); }
+    .sec-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: clamp(34px, 5vw, 48px); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+    .eyebrow { color: var(--muted); letter-spacing: .22em; font-size: 12px; }
+    .story-text { text-align: justify; text-align-last: left; hyphens: auto; }
+    .proof { background: rgba(15,15,15,.5); border-color: var(--line); }
+    .proof-item b span { color: var(--muted); }
+
+    /* Glass cards + hover lift */
+    .case, .proc, .tl, .stack-card, .contact-card, .pain, .faq details, .edu-item, .calc-in, .calc-out, .agent, .diag-result {
+      background: rgba(15,15,15,.5); border-color: rgba(151,185,163,.15);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .proc:hover, .stack-card:hover, .edu-item:hover, .agent:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(3,3,3,.5); }
+    .case:hover, .tl:hover, .contact-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(3,3,3,.5); border-color: rgba(151,185,163,.3); }
+    .case.featured { border-color: rgba(151,185,163,.3); background: linear-gradient(165deg, rgba(151,185,163,.07), rgba(15,15,15,.55) 45%); }
+    .contact-card.primary { border-color: rgba(151,185,163,.3); background: linear-gradient(160deg, rgba(151,185,163,.08), rgba(15,15,15,.55) 60%); }
+    .calc-out { background: linear-gradient(160deg, rgba(151,185,163,.08), rgba(15,15,15,.55) 65%); }
+    .ba > div, .calc-row div, .tl-client, .tag, .agent { background: rgba(8,8,8,.45); }
+    .tag { border-radius: 999px; }
+    .chip { border-radius: 999px; }
+    .agent.mkt { --c: #D9D9D9; --bd: rgba(217,217,217,.3); --bg-ic: rgba(217,217,217,.08); --glow: rgba(217,217,217,.14); }
+    .agent.fin { --glow: rgba(151,185,163,.2); }
+    .story .impact { background: var(--accent-soft); border-color: var(--accent-line); }
+    .proc-n, .tl-date { color: var(--accent); }
+    footer { border-top-color: var(--line); color: var(--faint); }
+    #toast { background: #141414; border-color: var(--accent-line); }
+    @media (prefers-reduced-motion: reduce) { .ambient::before, .ambient::after, .scroll-ind { animation: none; } }
   </style>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"></div>
 
   <div id="toast" role="status" aria-live="polite"></div>
 
   <!-- Header -->
   <header>
     <div class="wrap nav">
-      <a href="#inicio" class="brand" aria-label="Eduardo Reis">
-        <span class="brand-mark">ER</span>
-        <span class="brand-name">Eduardo Reis <span data-i18n="brand_role">· Automação</span></span>
-      </a>
+      <a href="#inicio" class="logo" aria-label="Eduardo Reis">eduardo<span>reis</span></a>
 
       <nav class="nav-links" aria-label="Principal">
         <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
@@ -464,24 +567,17 @@
   <main>
     <!-- Hero -->
     <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="pill"><span class="dot"></span><span data-i18n="hero_pill">Disponível para projetos e vagas · Goiânia, GO</span></span>
-          <p class="hero-name"><strong>Eduardo Reis</strong> · <span data-i18n="hero_role">Automação de Processos (RPA & IA) e TOTVS Protheus</span></p>
-          <h1 data-i18n="hero_title">Sua equipe não precisa digitar <em>o que o sistema já sabe.</em></h1>
-          <p class="hero-sub" data-i18n="hero_sub">Eu automatizo rotinas de ERP, cobrança e atendimento. São <strong>4 anos de experiência no TOTVS Protheus</strong>, como comprador sênior e como suporte PJ, então conheço o retrabalho por dentro, e sei onde ele está escondido.</p>
-
-          <div class="hero-ctas">
-            <a class="btn btn-primary wa-link" href="#" target="_blank" rel="noopener noreferrer">
-              <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 7 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.9 9.88zm8.42-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.48-8.4z"/></svg>
-              <span data-i18n="cta_automate">Tenho um processo para automatizar</span>
-            </a>
-            <a class="btn btn-ghost" href="#trajetoria">
-              <span data-i18n="cta_calc">Ver minha trajetória</span>
-              <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-            </a>
-          </div>
-
+      <div class="wrap hero-center">
+        <h1 class="hero-h1">EDUARDO<span class="sep">|</span><span class="grad" data-i18n="hero_word">AUTOMAÇÃO</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead"><span class="grad">Sua equipe não precisa digitar o que o sistema já sabe.</span><br>Sistemas, sites e automações com IA.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#trajetoria"><span data-i18n="cta_calc">Ver minha trajetória</span></a>
+          <a class="btn btn-ghost wa-link" href="#" target="_blank" rel="noopener noreferrer">
+            <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span data-i18n="cta_talk">Vamos conversar?</span>
+          </a>
+        </div>
+        <div class="badge" data-i18n="hero_badge"><b class="grad">+4 anos</b> no TOTVS Protheus</div>
           <div class="hero-links">
             <a href="https://www.linkedin.com/in/eduardo-reis-aa2813264/" target="_blank" rel="noopener noreferrer">
               <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
@@ -496,47 +592,10 @@
               <span data-i18n="copy_email">Copiar e-mail</span>
             </button>
           </div>
-        </div>
-
-        <!-- Animated automation flow -->
-        <div class="flow" aria-label="Exemplo de fluxo automatizado">
-          <div class="flow-head mono">
-            <span class="lights"><span></span><span></span><span></span></span>
-            <span>fluxo_compras.run</span>
-            <span style="width:42px"></span>
-          </div>
-          <div class="flow-body">
-            <p class="flow-label mono" data-i18n="flow_label">// exemplo de fluxo que eu automatizo</p>
-            <ol class="steps">
-              <span class="runner" aria-hidden="true"></span>
-              <li class="step">
-                <span class="step-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-                <span class="step-txt"><b data-i18n="flow_1">NF-e recebida</b><small data-i18n="flow_1s">lida automaticamente</small></span>
-                <span class="step-tag mono">00:01</span>
-              </li>
-              <li class="step">
-                <span class="step-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span>
-                <span class="step-txt"><b data-i18n="flow_2">Validação fiscal</b><small data-i18n="flow_2s">regras conferidas</small></span>
-                <span class="step-tag mono">00:03</span>
-              </li>
-              <li class="step">
-                <span class="step-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></span>
-                <span class="step-txt"><b data-i18n="flow_3">Lançamento no Protheus</b><small data-i18n="flow_3s">sem redigitar</small></span>
-                <span class="step-tag mono">00:05</span>
-              </li>
-              <li class="step">
-                <span class="step-ic"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
-                <span class="step-txt"><b data-i18n="flow_4">Painel atualizado</b><small data-i18n="flow_4s">pronto para a gestão</small></span>
-                <span class="step-tag mono">00:06</span>
-              </li>
-            </ol>
-            <div class="flow-foot mono">
-              <span class="status"><span class="dot"></span><span data-i18n="flow_status">rodando sozinho</span></span>
-              <span data-i18n="flow_manual">digitação manual: nenhuma</span>
-            </div>
-          </div>
-        </div>
       </div>
+      <a href="#trajetoria" class="scroll-ind" aria-label="Rolar para a trajetória">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
     </section>
 
     <!-- Proof strip -->
@@ -897,6 +956,7 @@
       hero_role: 'Process Automation (RPA & AI) and TOTVS Protheus ERP',
       hero_title: 'Your team should not be typing <em>what the system already knows.</em>',
       hero_sub: 'I automate ERP, collections and customer service routines. I have <strong>4 years of experience with TOTVS Protheus</strong>, as a senior buyer and as a contract support specialist, so I know the rework from the inside, and where it hides.',
+      hero_word: 'AUTOMATION', hero_lead: '<span class="grad">Your team should not be typing what the system already knows.</span><br>Systems, websites and AI automation.', cta_talk: 'Shall we talk?', hero_badge: '<b class="grad">4+ years</b> with TOTVS Protheus',
       cta_automate: 'I have a process to automate', cta_calc: 'See my career', copy_email: 'Copy email',
       flow_label: '// an example of a flow I automate',
       flow_1: 'Invoice (NF-e) received', flow_1s: 'read automatically',
@@ -1096,11 +1156,17 @@
       } else { fallback(); }
     }
 
+    // Header transparente até rolar
+    const hdr = document.querySelector('header');
+    const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 50 || menu.classList.contains('open'));
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     // Mobile menu
     const menuBtn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
     menuBtn.addEventListener('click', () => {
       const open = menu.classList.toggle('open');
+      onScroll();
       menuBtn.setAttribute('aria-expanded', open);
     });
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
@@ -1117,6 +1183,7 @@
     let saved = 'pt';
     try { saved = localStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'pt'; } catch (e) {}
     applyLanguage(saved);
+    onScroll();
   </script>
 </body>
 </html>
