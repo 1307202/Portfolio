@@ -444,7 +444,7 @@
     .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     /* Header */
-    header { position: fixed; left: 0; right: 0; background: transparent; border-bottom: 1px solid transparent; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background .3s ease, border-color .3s ease; }
+    header { position: fixed; left: 0; right: 0; background: rgba(244,248,247,.78); border-bottom: 1px solid transparent; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .3s ease, border-color .3s ease; }
     header.scrolled { background: rgba(244,248,247,.82); border-bottom-color: var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .nav { height: 72px; }
     .logo { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; color: var(--text); }
@@ -528,9 +528,13 @@
     #toast { background: #FFFFFF; color: var(--text); border-color: var(--accent-line); }
     @media (prefers-reduced-motion: reduce) { .ambient::before, .ambient::after, .scroll-ind { animation: none; } }
     /* Logo próprio */
-    .brand2 { display: inline-flex; align-items: center; gap: 10px; }
-    .brand2 .mark { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; color: #00F064; background: #0E1411; border-radius: 10px; padding: 7px 9px; letter-spacing: -.02em; box-shadow: 0 0 0 1px rgba(0,240,100,.25), 0 6px 18px -8px rgba(0,200,90,.6); text-shadow: 0 0 8px rgba(0,255,102,.6); }
-    .brand2 .bname { font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -.01em; color: var(--text); }
+    .brand2 { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand2 .mark { display: inline-grid; place-items: center; height: 34px; padding: 0 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12.5px; line-height: 1; letter-spacing: -.03em; color: #00F064; background: #0B0F0D; border: 1px solid rgba(0,240,100,.35); border-radius: 8px; box-shadow: 0 4px 12px -6px rgba(0,180,80,.45); text-shadow: 0 0 3px rgba(0,255,102,.35); transition: transform .2s ease, box-shadow .2s ease; }
+    .brand2:hover .mark { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgba(0,200,90,.6); }
+    .brand2 .bwrap { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand2 .bname { font-family: 'Outfit', system-ui, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -.015em; color: var(--text); }
+    .brand2 .bname b { font-weight: 700; color: var(--accent); }
+    .brand2 .btag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
     /* Chuva de código ao fundo */
     #code-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 1; }
     .sec-head, .story-text, .hero-center, .faq-intro { position: relative; }
@@ -582,7 +586,7 @@
   <!-- Header -->
   <header>
     <div class="wrap nav">
-      <a href="#inicio" class="brand2" aria-label="Eduardo Reis"><span class="mark">&lt;ER/&gt;</span><span class="bname">Eduardo Reis</span></a>
+      <a href="#inicio" class="brand2" aria-label="Eduardo Reis"><span class="mark">&lt;ER/&gt;</span><span class="bwrap"><span class="bname">Eduardo <b>Reis</b></span><span class="btag">RPA · IA · ERP</span></span></a>
 
       <nav class="nav-links" aria-label="Principal">
         <a href="#trajetoria" data-i18n="nav_path">Trajetória</a>
@@ -1002,7 +1006,7 @@
   <footer class="site-footer">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a href="#inicio" class="brand2"><span class="mark">&lt;ER/&gt;</span><span class="bname">Eduardo Reis</span></a>
+        <a href="#inicio" class="brand2"><span class="mark">&lt;ER/&gt;</span><span class="bwrap"><span class="bname">Eduardo <b>Reis</b></span><span class="btag">RPA · IA · ERP</span></span></a>
         <p data-i18n="f_tag">Automação de processos, sistemas e sites para quem quer parar de redigitar e começar a crescer.</p>
         <div class="foot-social">
           <a href="https://www.linkedin.com/in/eduardo-reis-aa2813264/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8.34 18.34V10H5.67v8.34h2.67M7 8.86a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1m11.34 9.48v-4.57c0-2.25-.49-3.98-3.12-3.98-1.27 0-2.12.7-2.47 1.36h-.04V10h-2.56v8.34h2.67v-4.13c0-1.09.21-2.14 1.55-2.14 1.33 0 1.35 1.24 1.35 2.21v4.06h2.62Z"/></svg></a>
